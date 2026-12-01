@@ -164,6 +164,11 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   me: () => apiFetch<{ user: User }>('/api/auth/me'),
+  register: (name: string, email: string, password: string) =>
+    apiFetch<{ user: User }>('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password }),
+    }),
   login: (email: string, password: string) =>
     apiFetch<{ user: User }>('/api/auth/login', {
       method: 'POST',

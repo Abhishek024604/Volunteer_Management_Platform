@@ -41,11 +41,11 @@ function ProtectedRoute({
   return <Layout>{children}</Layout>;
 }
 
-function PublicOnlyLogin() {
+function PublicOnlyAuth({ mode }: { mode: 'login' | 'signup' }) {
   const { user, loading } = useAuth();
   if (loading) return null;
   if (user) return <Navigate to="/" replace />;
-  return <LoginPage />;
+  return <LoginPage initialMode={mode} />;
 }
 
 export function App() {
@@ -54,7 +54,8 @@ export function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<PublicOnlyLogin />} />
+            <Route path="/login" element={<PublicOnlyAuth mode="login" />} />
+            <Route path="/signup" element={<PublicOnlyAuth mode="signup" />} />
             <Route
               path="/"
               element={

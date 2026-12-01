@@ -124,7 +124,11 @@ export function ProgramsPage() {
         <div className="py-12 text-center text-xs text-[#64748B]">Loading programs...</div>
       ) : programs.length === 0 ? (
         <div className="bg-white rounded-2xl border border-[#E6ECEF] p-10 text-center text-xs text-[#64748B]">
-          {showArchived ? 'No archived programs.' : 'No active programs visible to your account.'}
+          {showArchived
+            ? 'No archived programs.'
+            : isCoordinator
+            ? 'No active programs created yet.'
+            : 'You have not been added to any programs yet. Ask a coordinator to add you to a program so you can view and sign up for shifts.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -61,6 +61,51 @@ describe('Harbor Volunteer Scheduling — Goals G1–G10', () => {
     return agent;
   }
 
+  it('G1 auth: supports self-service volunteer registration, duplicate/role guards, and login/logout', async () => {
+    const agent = request.agent(app);
+
+    // Reject self-assigning coordinator role
+    const escalRes = await agent.post('/api/auth/register').send({
+      name: 'Sneaky User',
+      email: 'sneaky@harbor.org',
+      password: 'password123',
+      role: 'coordinator',
+    });
+    expect(escalRes.status).toBe(400);
+
+    // Valid signup creates volunteer and sets httpOnly session cookie
+    const regRes = await agent.post('/api/auth/register').send({
+      name: 'Alex Rivera',
+      email: 'Alex.Rivera@Harbor.org',
+      password: 'password123',
+    });
+    expect(regRes.status).toBe(201);
+    expect(regRes.body.user.role).toBe('volunteer');
+    expect(regRes.body.user.email).toBe('alex.rivera@harbor.org');
+
+    const meRes = await agent.get('/api/auth/me');
+    expect(meRes.status).toBe(200);
+    expect(meRes.body.user.name).toBe('Alex Rivera');
+
+    // Duplicate email (case-insensitive) rejected
+    const dupRes = await request(app).post('/api/auth/register').send({
+      name: 'Alex Two',
+      email: 'alex.rivera@harbor.org',
+      password: 'password123',
+    });
+    expect(dupRes.status).toBe(409);
+
+    // Logout clears session, wrong password rejected, right password logs back in
+    await agent.post('/api/auth/logout');
+    expect((await agent.get('/api/auth/me')).status).toBe(401);
+    expect(
+      (await agent.post('/api/auth/login').send({ email: 'alex.rivera@harbor.org', password: 'wrong' })).status
+    ).toBe(401);
+    expect(
+      (await agent.post('/api/auth/login').send({ email: 'alex.rivera@harbor.org', password: 'password123' })).status
+    ).toBe(200);
+  });
+
   it('G1 & G2 & G5: enforces coordinator-only endpoints, member visibility (404 non-member), and archive/restore', async () => {
     const coord = await loginAs('coord@harbor.org');
     const vol1 = await loginAs('v1@harbor.org');
