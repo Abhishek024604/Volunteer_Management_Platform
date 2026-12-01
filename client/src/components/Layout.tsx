@@ -176,9 +176,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F4F7F8]">
+    <div className="h-screen overflow-hidden flex flex-col lg:flex-row bg-[#F4F7F8]">
       {/* Mobile Header */}
-      <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
+      <header className="lg:hidden shrink-0 flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-semibold text-sm shadow-sm">
             H
@@ -204,7 +204,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <aside className="hidden lg:flex lg:w-[244px] lg:shrink-0 h-full overflow-y-auto bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
         {sidebarContent}
       </aside>
 
@@ -227,8 +227,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <header className="hidden lg:flex items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+      <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+        <header className="hidden lg:flex shrink-0 items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
           <form onSubmit={handleSearchSubmit} className="relative w-[360px] max-w-full">
             <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -267,7 +267,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 sm:px-8 py-6 max-w-[1440px] w-full mx-auto">{children}</main>
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <main className="px-4 sm:px-8 py-6 max-w-[1440px] w-full mx-auto">{children}</main>
+        </div>
       </div>
     </div>
   );
