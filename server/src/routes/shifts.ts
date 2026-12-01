@@ -230,7 +230,7 @@ export function createShiftsRouter(pool: Pool, orgTimezone: string, clock: Clock
   router.post('/:id/signups', async (req, res, next) => {
     try {
       const { volunteerId } = SignupBodySchema.parse(req.body ?? {});
-      const result = await createSignup(pool, String(req.params.id), req.user!, volunteerId);
+      const result = await createSignup(pool, String(req.params.id), req.user!, volunteerId, clock());
       res.status(201).json(result);
     } catch (err) {
       next(err);
@@ -239,7 +239,7 @@ export function createShiftsRouter(pool: Pool, orgTimezone: string, clock: Clock
 
   router.delete('/:id/signups', async (req, res, next) => {
     try {
-      const result = await cancelSignup(pool, String(req.params.id), req.user!);
+      const result = await cancelSignup(pool, String(req.params.id), req.user!, undefined, clock());
       res.json(result);
     } catch (err) {
       next(err);
@@ -252,7 +252,8 @@ export function createShiftsRouter(pool: Pool, orgTimezone: string, clock: Clock
         pool,
         String(req.params.id),
         req.user!,
-        String(req.params.volunteerId)
+        String(req.params.volunteerId),
+        clock()
       );
       res.json(result);
     } catch (err) {

@@ -21,13 +21,11 @@ export function createDashboardRouter(pool: Pool, orgTimezone: string, clock: Cl
 
       const memberFilter =
         user.role === 'volunteer'
-          ? `AND EXISTS (SELECT 1 FROM program_members pm WHERE pm.program_id = p.id AND pm.user_id = $4)`
+          ? `AND EXISTS (SELECT 1 FROM program_members pm WHERE pm.program_id = p.id AND pm.user_id = $3)`
           : '';
 
       const baseParams: unknown[] =
-        user.role === 'volunteer'
-          ? [weekStart, weekEnd, orgTimezone, user.id]
-          : [weekStart, weekEnd, orgTimezone];
+        user.role === 'volunteer' ? [weekStart, weekEnd, user.id] : [weekStart, weekEnd];
 
       const derivedSql = fillStateSql();
 

@@ -79,11 +79,12 @@ async function insertShiftEvent(
     newState?: FillState | null;
     subjectUserId?: string | null;
     note?: string | null;
+    createdAt?: Date;
   }
 ) {
   await client.query(
-    `INSERT INTO shift_events (shift_id, type, actor_id, old_state, new_state, subject_user_id, note)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+    `INSERT INTO shift_events (shift_id, type, actor_id, old_state, new_state, subject_user_id, note, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
     [
       params.shiftId,
       params.type,
@@ -92,6 +93,7 @@ async function insertShiftEvent(
       params.newState ?? null,
       params.subjectUserId ?? null,
       params.note ?? null,
+      params.createdAt ?? new Date(),
     ]
   );
 }
@@ -281,7 +283,8 @@ export async function createSignup(
   pool: Pool,
   shiftId: string,
   actor: AuthUser,
-  targetVolunteerId?: string
+  targetVolunteerId?: string,
+  now: Date = new Date()
 ) {
   const volunteerId = targetVolunteerId ?? actor.id;
   if (actor.role === 'volunteer' && volunteerId !== actor.id) {
@@ -316,10 +319,10 @@ export async function createSignup(
     }
 
     const insertSignupRes = await client.query<{ id: string }>(
-      `INSERT INTO signups (shift_id, volunteer_id, status, time_range, created_by)
-       VALUES ($1, $2, 'active', tstzrange($3, $4, '[)'), $5)
+      `INSERT INTO signups (shift_id, volunteer_id, status, time_range, created_by, created_at)
+       VALUES ($1, $2, 'active', tstzrange($3, $4, '[)'), $5, $6)
        RETURNING id`,
-      [shiftId, volunteerId, shift.starts_at, shift.ends_at, actor.id]
+      [shiftId, volunteerId, shift.starts_at, shift.ends_at, actor.id, now]
     );
 
     await insertShiftEvent(client, {
@@ -327,6 +330,7 @@ export async function createSignup(
       type: 'signup',
       actorId: actor.id,
       subjectUserId: volunteerId,
+      createdAt: now,
     });
 
     const nextCount = activeCount + 1;
@@ -338,6 +342,7 @@ export async function createSignup(
         actorId: actor.id,
         oldState: prevState,
         newState: nextState,
+        createdAt: now,
       });
     }
 
@@ -353,7 +358,8 @@ export async function cancelSignup(
   pool: Pool,
   shiftId: string,
   actor: AuthUser,
-  targetVolunteerId?: string
+  targetVolunteerId?: string,
+  now: Date = new Date()
 ) {
   const volunteerId = targetVolunteerId ?? actor.id;
   if (actor.role === 'volunteer' && volunteerId !== actor.id) {
@@ -379,10 +385,10 @@ export async function cancelSignup(
 
     const upd = await client.query<{ id: string }>(
       `UPDATE signups
-       SET status = 'cancelled', cancelled_at = now(), cancelled_by = $3
+       SET status = 'cancelled', cancelled_at = $4, cancelled_by = $3
        WHERE shift_id = $1 AND volunteer_id = $2 AND status = 'active'
        RETURNING id`,
-      [shiftId, volunteerId, actor.id]
+      [shiftId, volunteerId, actor.id, now]
     );
     if (upd.rows.length === 0) {
       throw new AppError(404, 'Active signup not found for this shift.');
@@ -393,6 +399,7 @@ export async function cancelSignup(
       type: 'cancelled',
       actorId: actor.id,
       subjectUserId: volunteerId,
+      createdAt: now,
     });
 
     const nextCount = activeCount - 1;
@@ -404,6 +411,7 @@ export async function cancelSignup(
         actorId: actor.id,
         oldState: prevState,
         newState: nextState,
+        createdAt: now,
       });
     }
 
@@ -441,6 +449,7 @@ export async function closeShift(pool: Pool, shiftId: string, actor: AuthUser, n
       type: 'closed',
       actorId: actor.id,
       note: 'Shift closed after scheduled end time',
+      createdAt: now,
     });
 
     await insertShiftEvent(client, {
@@ -449,6 +458,7 @@ export async function closeShift(pool: Pool, shiftId: string, actor: AuthUser, n
       actorId: actor.id,
       oldState: prevState,
       newState: 'closed',
+      createdAt: now,
     });
 
     return { closed: true, fillState: 'closed' as FillState };
