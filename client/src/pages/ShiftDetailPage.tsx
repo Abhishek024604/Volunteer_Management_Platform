@@ -445,18 +445,29 @@ export function ShiftDetailPage() {
                   );
                 } else if (ev.type === 'signup') {
                   dotColor = 'bg-[#0E6B74]';
-                  content = (
+                  const isSelf = !ev.subject_user_id || ev.actor_id === ev.subject_user_id;
+                  content = isSelf ? (
                     <div className="text-xs text-[#111827]">
-                      <strong>{ev.actor_name}</strong> signed up{' '}
-                      <strong>{ev.subject_user_name ?? ev.actor_name}</strong>
+                      <strong>{ev.actor_name}</strong> signed up
+                    </div>
+                  ) : (
+                    <div className="text-xs text-[#111827]">
+                      <strong>{ev.actor_name}</strong> added{' '}
+                      <strong>{ev.subject_user_name}</strong>
                     </div>
                   );
                 } else if (ev.type === 'cancelled') {
                   dotColor = 'bg-[#D9534F]';
-                  content = (
+                  const isSelf = !ev.subject_user_id || ev.actor_id === ev.subject_user_id;
+                  content = isSelf ? (
+                    <div className="text-xs text-[#111827]">
+                      <strong>{ev.actor_name}</strong> cancelled their signup
+                      {ev.note && <span className="text-[#64748B]"> ({ev.note})</span>}
+                    </div>
+                  ) : (
                     <div className="text-xs text-[#111827]">
                       <strong>{ev.actor_name}</strong> cancelled signup for{' '}
-                      <strong>{ev.subject_user_name ?? ev.actor_name}</strong>
+                      <strong>{ev.subject_user_name}</strong>
                       {ev.note && <span className="text-[#64748B]"> ({ev.note})</span>}
                     </div>
                   );
