@@ -139,6 +139,14 @@ export interface VolunteerSummary {
   total_minutes: number;
 }
 
+export interface CoordinatorSummary {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  created_at: string;
+}
+
 export interface RecurringResult {
   created: Array<{ id?: string; date: string; startsAt: string }>;
   skipped: Array<{ date: string; reason: 'holiday' | 'already_exists' }>;
@@ -314,5 +322,18 @@ export const api = {
   dismissAlert: (shiftId: string) =>
     apiFetch<{ dismissed: boolean }>(`/api/alerts/${shiftId}/dismiss`, { method: 'POST' }),
 
-  volunteers: () => apiFetch<{ volunteers: VolunteerSummary[] }>('/api/volunteers'),
+  volunteers: () =>
+    apiFetch<{ volunteers: VolunteerSummary[]; coordinators: CoordinatorSummary[] }>(
+      '/api/volunteers'
+    ),
+  updateUserRole: (userId: string, role: UserRole) =>
+    apiFetch<{ user: User }>(`/api/volunteers/${userId}/role`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    }),
+  createCoordinator: (name: string, email: string, password: string) =>
+    apiFetch<{ coordinator: CoordinatorSummary }>('/api/volunteers/coordinators', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password }),
+    }),
 };

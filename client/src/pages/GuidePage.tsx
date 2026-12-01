@@ -274,8 +274,9 @@ export function GuidePage() {
         </div>
         <p className="text-xs text-[#334155] leading-relaxed">
           New users can self-register at <code className="px-1.5 py-0.5 rounded bg-[#F4F7F8]">/signup</code> as Volunteers.
-          Once registered, they appear immediately in the Coordinator&apos;s <strong>Volunteers</strong> directory alongside their
-          program memberships, upcoming active shift count, and cumulative active hours, ready to be added to any program.
+          Once registered, they appear immediately in the Coordinator&apos;s <strong>Volunteers &amp; Coordinators</strong> directory alongside their
+          program memberships, upcoming active shift count, and cumulative active hours. Existing coordinators can
+          promote any volunteer to Coordinator with one click or create new coordinator accounts directly.
         </p>
       </section>
     </div>

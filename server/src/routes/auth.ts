@@ -117,8 +117,27 @@ export function createAuthRouter(pool: Pool): Router {
     res.json({ ok: true });
   });
 
-  router.get('/me', requireAuth, (req, res) => {
-    res.json({ user: req.user });
+  router.get('/me', requireAuth, async (req, res, next) => {
+    try {
+      const userRes = await pool.query<{
+        id: string;
+        email: string;
+        name: string;
+        role: UserRole;
+      }>(`SELECT id, email, name, role FROM users WHERE id = $1`, [req.user!.id]);
+
+      if (userRes.rows.length === 0) {
+        throw new AppError(401, 'Session user not found.');
+      }
+
+      const freshUser = userRes.rows[0];
+      if (freshUser.role !== req.user!.role) {
+        issueSessionCookie(res, freshUser);
+      }
+      res.json({ user: freshUser });
+    } catch (err) {
+      next(err);
+    }
   });
 
   return router;

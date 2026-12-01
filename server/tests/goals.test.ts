@@ -104,6 +104,44 @@ describe('Harbor Volunteer Scheduling — Goals G1–G10', () => {
     expect(
       (await agent.post('/api/auth/login').send({ email: 'alex.rivera@harbor.org', password: 'password123' })).status
     ).toBe(200);
+
+    // Coordinator promotion & creation flow
+    const coord = await loginAs('coord@harbor.org');
+    const newUserId = regRes.body.user.id;
+
+    // Volunteer cannot promote or create coordinators
+    expect((await agent.patch(`/api/volunteers/${newUserId}/role`).send({ role: 'coordinator' })).status).toBe(403);
+    expect(
+      (
+        await agent.post('/api/volunteers/coordinators').send({
+          name: 'Another Coord',
+          email: 'another@harbor.org',
+          password: 'password123',
+        })
+      ).status
+    ).toBe(403);
+
+    // Coordinator cannot change own role
+    expect((await coord.patch(`/api/volunteers/${coordId}/role`).send({ role: 'volunteer' })).status).toBe(409);
+
+    // Promote Alex to coordinator -> /me refreshes session cookie so Alex immediately gains coordinator access
+    const promRes = await coord.patch(`/api/volunteers/${newUserId}/role`).send({ role: 'coordinator' });
+    expect(promRes.status).toBe(200);
+    expect(promRes.body.user.role).toBe('coordinator');
+
+    const refreshedMe = await agent.get('/api/auth/me');
+    expect(refreshedMe.status).toBe(200);
+    expect(refreshedMe.body.user.role).toBe('coordinator');
+    expect((await agent.post('/api/programs').send({ name: 'Promoted Program' })).status).toBe(201);
+
+    // Create a new coordinator directly
+    const createdCoord = await coord.post('/api/volunteers/coordinators').send({
+      name: 'Samira Patel',
+      email: 'samira@harbor.org',
+      password: 'password123',
+    });
+    expect(createdCoord.status).toBe(201);
+    expect(createdCoord.body.coordinator.role).toBe('coordinator');
   });
 
   it('G1 & G2 & G5: enforces coordinator-only endpoints, member visibility (404 non-member), and archive/restore', async () => {
