@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  background-color: #F4F7F8;
+  color: #111827;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-gradient {
+  background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+}
+
+.nav-active-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background-color: #0E5B64;
+}
+
+.tile-open {
+  background-color: #FDEEEE;
+  border-left: 3px solid #D9534F;
+}
+
+.tile-partial {
+  background-color: #FDF6E9;
+  border-left: 3px solid #D99B26;
+}
+
+.tile-filled {
+  background-color: #EDF7F7;
+  border-left: 3px solid #0E6B74;
+}
+
+.tile-closed {
+  background-color: #EFEFFE;
+  border-left: 3px solid #5B5CE6;
+}
