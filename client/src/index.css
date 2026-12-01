@@ -53,3 +53,82 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes harbor-arch-draw {
+  0% {
+    stroke-dashoffset: 60;
+    opacity: 0.3;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes harbor-logo-pop {
+  0% {
+    transform: scale(0.84) translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes harbor-fade-up {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes harbor-progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-harbor-logo {
+  animation: harbor-logo-pop 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-harbor-arch {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: harbor-arch-draw 850ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+
+.animate-harbor-title {
+  opacity: 0;
+  animation: harbor-fade-up 550ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+}
+
+.animate-harbor-sub {
+  opacity: 0;
+  animation: harbor-fade-up 550ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
+}
+
+.animate-harbor-bar {
+  animation: harbor-progress-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-harbor-logo,
+  .animate-harbor-arch,
+  .animate-harbor-title,
+  .animate-harbor-sub,
+  .animate-harbor-bar {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+}

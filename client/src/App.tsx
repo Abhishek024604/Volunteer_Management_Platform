@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { SplashScreen } from './components/SplashScreen';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AlertsPage } from './pages/AlertsPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -30,13 +31,7 @@ function ProtectedRoute({
   coordinatorOnly?: boolean;
 }) {
   const { user, loading } = useAuth();
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F7F8] text-xs text-[#64748B]">
-        Loading Harbor...
-      </div>
-    );
-  }
+  if (loading) return null;
   if (!user) return <Navigate to="/login" replace />;
   if (coordinatorOnly && user.role !== 'coordinator') return <Navigate to="/" replace />;
   return <Layout>{children}</Layout>;
@@ -49,80 +44,90 @@ function PublicOnlyAuth({ mode }: { mode: 'login' | 'signup' }) {
   return <LoginPage initialMode={mode} />;
 }
 
+function AppRoutesWithSplash() {
+  const { loading } = useAuth();
+  return (
+    <>
+      <SplashScreen ready={!loading} />
+      <Routes>
+        <Route path="/login" element={<PublicOnlyAuth mode="login" />} />
+        <Route path="/signup" element={<PublicOnlyAuth mode="signup" />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/shifts"
+          element={
+            <ProtectedRoute>
+              <SchedulePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/shifts/:id"
+          element={
+            <ProtectedRoute>
+              <ShiftDetailPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/programs"
+          element={
+            <ProtectedRoute>
+              <ProgramsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/programs/:id"
+          element={
+            <ProtectedRoute>
+              <ProgramDetailPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/alerts"
+          element={
+            <ProtectedRoute>
+              <AlertsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/volunteers"
+          element={
+            <ProtectedRoute coordinatorOnly>
+              <VolunteersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/guide"
+          element={
+            <ProtectedRoute>
+              <GuidePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  );
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<PublicOnlyAuth mode="login" />} />
-            <Route path="/signup" element={<PublicOnlyAuth mode="signup" />} />
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute>
-                  <DashboardPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/shifts"
-              element={
-                <ProtectedRoute>
-                  <SchedulePage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/shifts/:id"
-              element={
-                <ProtectedRoute>
-                  <ShiftDetailPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/programs"
-              element={
-                <ProtectedRoute>
-                  <ProgramsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/programs/:id"
-              element={
-                <ProtectedRoute>
-                  <ProgramDetailPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/alerts"
-              element={
-                <ProtectedRoute>
-                  <AlertsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/volunteers"
-              element={
-                <ProtectedRoute coordinatorOnly>
-                  <VolunteersPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/guide"
-              element={
-                <ProtectedRoute>
-                  <GuidePage />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <AppRoutesWithSplash />
         </BrowserRouter>
       </AuthProvider>
     </QueryClientProvider>
