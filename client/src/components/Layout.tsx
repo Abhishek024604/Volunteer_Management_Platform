@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   AlertTriangle,
   Bell,
+  BookOpen,
   CalendarDays,
   FolderKanban,
   LayoutGrid,
@@ -142,6 +143,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </span>
             </NavLink>
           )}
+          <NavLink to="/guide" onClick={() => setDrawerOpen(false)} className={navLinkClass}>
+            <span className="flex items-center gap-3">
+              <BookOpen className="w-[18px] h-[18px]" />
+              App Guide
+            </span>
+          </NavLink>
           <button
             type="button"
             onClick={handleLogout}

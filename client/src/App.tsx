@@ -5,6 +5,7 @@ import { Layout } from './components/Layout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AlertsPage } from './pages/AlertsPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { GuidePage } from './pages/GuidePage';
 import { LoginPage } from './pages/LoginPage';
 import { ProgramDetailPage } from './pages/ProgramDetailPage';
 import { ProgramsPage } from './pages/ProgramsPage';
@@ -109,6 +110,14 @@ export function App() {
               element={
                 <ProtectedRoute coordinatorOnly>
                   <VolunteersPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/guide"
+              element={
+                <ProtectedRoute>
+                  <GuidePage />
                 </ProtectedRoute>
               }
             />
