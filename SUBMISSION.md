@@ -13,10 +13,15 @@
 
 ## Demo credentials
 
-| Role | Email | Password |
-|------|-------|----------|
-| Coordinator | `maya@harbor.org` | `coordinator123` |
-| Volunteer | `jordan@harbor.org` | `volunteer123` |
+| Role | Name | Email | Password | Program Memberships |
+|------|------|-------|----------|---------------------|
+| Coordinator | Maya Lin | `maya@harbor.org` | `coordinator123` | All programs (admin) |
+| Volunteer | Jordan Reed | `jordan@harbor.org` | `volunteer123` | Community Food Pantry, Weekend Trail Cleanup |
+| Volunteer | Priya Nair | `priya@harbor.org` | `volunteer123` | Community Food Pantry, Youth Tutoring Drive |
+| Volunteer | Marcus Vance | `marcus@harbor.org` | `volunteer123` | Community Food Pantry, Senior Meal Delivery |
+| Volunteer | Hannah Kim | `hannah@harbor.org` | `volunteer123` | Youth Tutoring Drive |
+| Volunteer | Liam Grant | `liam@harbor.org` | `volunteer123` | Weekend Trail Cleanup, Senior Meal Delivery |
+| Volunteer | Devon Brooks | `devon@harbor.org` | `volunteer123` | Community Food Pantry (0 hours baseline) |
 
 ## Stack
 
