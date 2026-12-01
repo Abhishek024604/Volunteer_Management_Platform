@@ -19,6 +19,21 @@ export function LoginPage({ initialMode = 'login' }: { initialMode?: 'login' | '
     setError('');
   };
 
+  const handleDemoLogin = async (demoEmail: string, demoPassword: string) => {
+    setError('');
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setSubmitting(true);
+    try {
+      await login(demoEmail, demoPassword);
+      navigate('/');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Demo sign in failed');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -205,6 +220,38 @@ export function LoginPage({ initialMode = 'login' }: { initialMode?: 'login' | '
                   ? 'Sign In'
                   : 'Create Account'}
               </button>
+
+              {mode === 'login' && (
+                <div className="pt-2 space-y-2">
+                  <div className="text-[12px] font-medium text-[#64748B]">
+                    Or instant demo sign-in
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => handleDemoLogin('maya@harbor.org', 'coordinator123')}
+                      className="text-left p-3 rounded-xl bg-[#F4F7F8] hover:bg-[#EDF7F7] border border-[#E6ECEF] hover:border-[#0E5B64]/40 transition-colors disabled:opacity-60"
+                    >
+                      <div className="text-xs font-semibold text-[#0E5B64]">
+                        Sign in as Coordinator
+                      </div>
+                      <div className="text-xs text-[#64748B] truncate mt-0.5">maya@harbor.org</div>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => handleDemoLogin('jordan@harbor.org', 'volunteer123')}
+                      className="text-left p-3 rounded-xl bg-[#F4F7F8] hover:bg-[#EDF7F7] border border-[#E6ECEF] hover:border-[#0E5B64]/40 transition-colors disabled:opacity-60"
+                    >
+                      <div className="text-xs font-semibold text-[#0D1117]">
+                        Sign in as Volunteer
+                      </div>
+                      <div className="text-xs text-[#64748B] truncate mt-0.5">jordan@harbor.org</div>
+                    </button>
+                  </div>
+                </div>
+              )}
             </form>
 
             <div className="pt-4 border-t border-[#F1F5F9] text-xs text-[#64748B] flex items-center justify-between">
