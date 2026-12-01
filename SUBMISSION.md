@@ -2,7 +2,7 @@
 
 ## Links
 
-- **GitHub repository:** <push your local git commits to a public GitHub repo and paste URL here>
+- **GitHub repository:** https://github.com/Abhishek024604/Volunteer_Management_Platform
 - **Live application:** <deploy client to Vercel, server to Render, DB to Neon and paste URL here>
 
 ## Notes for the reviewer
