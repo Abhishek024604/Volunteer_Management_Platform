@@ -39,7 +39,7 @@ export function Modal({
             ✕
           </button>
         </div>
-        <div className="p-6 overflow-y-auto">{children}</div>
+        <div className="p-6 overflow-y-auto no-scrollbar">{children}</div>
       </div>
     </div>
   );

@@ -592,7 +592,7 @@ export function ProgramDetailPage() {
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="bg-white rounded-xl border border-[#E6ECEF] p-3 max-h-40 overflow-y-auto">
+                <div className="bg-white rounded-xl border border-[#E6ECEF] p-3 max-h-40 overflow-y-auto no-scrollbar">
                   <div className="font-semibold text-[#0E6B74] mb-1.5">
                     Created ({recResult.created.length})
                   </div>
@@ -602,7 +602,7 @@ export function ProgramDetailPage() {
                     ))}
                   </ul>
                 </div>
-                <div className="bg-white rounded-xl border border-[#E6ECEF] p-3 max-h-40 overflow-y-auto">
+                <div className="bg-white rounded-xl border border-[#E6ECEF] p-3 max-h-40 overflow-y-auto no-scrollbar">
                   <div className="font-semibold text-[#B91C1C] mb-1.5">
                     Skipped ({recResult.skipped.length})
                   </div>

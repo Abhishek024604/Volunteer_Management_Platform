@@ -153,7 +153,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      <div className="px-5 mt-8">
+      <div className="px-5 mt-5">
         <div className="brand-gradient rounded-2xl p-4 text-white shadow-sm">
           <div className="text-sm font-semibold leading-snug tabular-nums">
             {alertCount > 0 ? `${alertCount} Shift${alertCount === 1 ? '' : 's'} Understaffed` : 'Upcoming Shifts Staffed'}
@@ -204,7 +204,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[244px] lg:shrink-0 h-full overflow-y-auto bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <aside className="hidden lg:flex lg:w-[244px] lg:shrink-0 h-full overflow-y-auto no-scrollbar bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
         {sidebarContent}
       </aside>
 
@@ -212,7 +212,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/30" onClick={() => setDrawerOpen(false)} />
-          <div className="relative w-[260px] bg-white h-full py-6 flex flex-col justify-between shadow-xl z-10 overflow-y-auto">
+          <div className="relative w-[260px] bg-white h-full py-6 flex flex-col justify-between shadow-xl z-10 overflow-y-auto no-scrollbar">
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
@@ -267,7 +267,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
           <main className="px-4 sm:px-8 py-6 max-w-[1440px] w-full mx-auto">{children}</main>
         </div>
       </div>
