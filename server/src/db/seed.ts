@@ -319,7 +319,60 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       signups: [],
     });
 
-    // Mid-December shifts (Dec 8 - Dec 14, 2026)
+    // Dec 4 (Fri) — Filled shifts so they populate the week grid without altering 3-day alerts
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Friday Meal Prep',
+      exactDate: '2026-12-04',
+      hour: 10,
+      durationMin: 150,
+      location: 'Northside Hub',
+      req: 2,
+      signups: [
+        { userId: marcusId, createdAtOffsetDays: 0 },
+        { userId: liamId, createdAtOffsetDays: 0 },
+      ],
+    });
+
+    await createSeedShift({
+      programId: tutorId,
+      title: 'Friday Homework Club',
+      exactDate: '2026-12-04',
+      hour: 15,
+      minute: 30,
+      durationMin: 120,
+      location: 'Central Library',
+      req: 2,
+      signups: [
+        { userId: hannahId, createdAtOffsetDays: 0 },
+        { userId: priyaId, createdAtOffsetDays: 0, by: mayaId },
+      ],
+    });
+
+    // Distributed shifts across Dec 7 – Dec 15, 2026
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Monday Intake & Sorting',
+      exactDate: '2026-12-07',
+      hour: 8,
+      minute: 30,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 3,
+      signups: [{ userId: priyaId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: tutorId,
+      title: 'After-School Math Lab',
+      exactDate: '2026-12-07',
+      hour: 16,
+      durationMin: 120,
+      location: 'Central Library',
+      req: 3,
+      signups: [{ userId: hannahId, createdAtOffsetDays: 0 }],
+    });
+
     await createSeedShift({
       programId: pantryId,
       title: 'Tuesday Pantry Restock',
@@ -329,6 +382,55 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       location: 'Oak St Warehouse',
       req: 4,
       signups: [{ userId: jordanId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Midday Meal Route A',
+      exactDate: '2026-12-08',
+      hour: 11,
+      durationMin: 150,
+      location: 'Northside Hub',
+      req: 2,
+      signups: [],
+    });
+
+    await createSeedShift({
+      programId: trailId,
+      title: 'Midweek Brush Clearing',
+      exactDate: '2026-12-09',
+      hour: 8,
+      minute: 30,
+      durationMin: 180,
+      location: 'Cedar Ridge Park',
+      req: 3,
+      signups: [{ userId: liamId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Wednesday Cold Storage Sort',
+      exactDate: '2026-12-09',
+      hour: 13,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 2,
+      signups: [
+        { userId: priyaId, createdAtOffsetDays: 0 },
+        { userId: marcusId, createdAtOffsetDays: 0, by: mayaId },
+      ],
+    });
+
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Thursday Wellness Drop-Off',
+      exactDate: '2026-12-10',
+      hour: 10,
+      minute: 30,
+      durationMin: 150,
+      location: 'Northside Hub',
+      req: 2,
+      signups: [{ userId: marcusId, createdAtOffsetDays: 0 }],
     });
 
     await createSeedShift({
@@ -346,6 +448,32 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
     });
 
     await createSeedShift({
+      programId: pantryId,
+      title: 'Friday Family Box Packing',
+      exactDate: '2026-12-11',
+      hour: 14,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 4,
+      signups: [
+        { userId: jordanId, createdAtOffsetDays: 0 },
+        { userId: priyaId, createdAtOffsetDays: 0 },
+      ],
+    });
+
+    await createSeedShift({
+      programId: tutorId,
+      title: 'Peer Reading Circle',
+      exactDate: '2026-12-11',
+      hour: 15,
+      minute: 30,
+      durationMin: 120,
+      location: 'Central Library',
+      req: 3,
+      signups: [],
+    });
+
+    await createSeedShift({
       programId: trailId,
       title: 'Ridge Bridge Maintenance',
       exactDate: '2026-12-12',
@@ -354,6 +482,44 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       location: 'Cedar Ridge Park',
       req: 4,
       signups: [],
+    });
+
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Saturday Community Market',
+      exactDate: '2026-12-12',
+      hour: 10,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 3,
+      signups: [
+        { userId: jordanId, createdAtOffsetDays: 0 },
+        { userId: priyaId, createdAtOffsetDays: 0 },
+        { userId: marcusId, createdAtOffsetDays: 0, by: mayaId },
+      ],
+    });
+
+    await createSeedShift({
+      programId: trailId,
+      title: 'Creek Stewardship Walk',
+      exactDate: '2026-12-13',
+      hour: 10,
+      durationMin: 180,
+      location: 'Cedar Ridge Park',
+      req: 3,
+      signups: [{ userId: liamId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Sunday Hot Lunch Route',
+      exactDate: '2026-12-13',
+      hour: 11,
+      minute: 30,
+      durationMin: 150,
+      location: 'Northside Hub',
+      req: 2,
+      signups: [{ userId: marcusId, createdAtOffsetDays: 0 }],
     });
 
     await createSeedShift({
@@ -367,7 +533,17 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       signups: [{ userId: marcusId, createdAtOffsetDays: 0 }],
     });
 
-    // Shifts distributed across December 15, 2026 (morning through evening across all 4 programs)
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Produce & Dry Goods Intake',
+      exactDate: '2026-12-14',
+      hour: 14,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 3,
+      signups: [],
+    });
+
     await createSeedShift({
       programId: pantryId,
       title: 'Mid-Month Pantry Receiving',
@@ -384,45 +560,6 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
     });
 
     await createSeedShift({
-      programId: trailId,
-      title: 'Winter Mulching & Path Prep',
-      exactDate: '2026-12-15',
-      hour: 9,
-      durationMin: 180,
-      location: 'Cedar Ridge Park',
-      req: 3,
-      signups: [{ userId: liamId, createdAtOffsetDays: 0 }],
-      note: 'Meet by the West Trailhead tool shed.',
-    });
-
-    await createSeedShift({
-      programId: mealsId,
-      title: 'Midday Hot Meal Dispatch',
-      exactDate: '2026-12-15',
-      hour: 11,
-      minute: 30,
-      durationMin: 150,
-      location: 'Northside Hub',
-      req: 2,
-      signups: [{ userId: marcusId, createdAtOffsetDays: 0 }],
-    });
-
-    await createSeedShift({
-      programId: pantryId,
-      title: 'Community Box Assembly',
-      exactDate: '2026-12-15',
-      hour: 14,
-      durationMin: 150,
-      location: 'Oak St Warehouse',
-      req: 3,
-      signups: [
-        { userId: jordanId, createdAtOffsetDays: 0 },
-        { userId: priyaId, createdAtOffsetDays: 0 },
-        { userId: marcusId, createdAtOffsetDays: 0, by: mayaId },
-      ],
-    });
-
-    await createSeedShift({
       programId: tutorId,
       title: 'STEM & Reading Workshop',
       exactDate: '2026-12-15',
@@ -431,18 +568,6 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       location: 'Central Library',
       req: 3,
       signups: [{ userId: hannahId, createdAtOffsetDays: 0 }],
-    });
-
-    await createSeedShift({
-      programId: mealsId,
-      title: 'Evening Wellness Check-In',
-      exactDate: '2026-12-15',
-      hour: 18,
-      durationMin: 120,
-      location: 'Northside Hub',
-      req: 2,
-      signups: [],
-      note: 'Evening delivery route for Northside seniors.',
     });
 
     // Archived program historical shift
