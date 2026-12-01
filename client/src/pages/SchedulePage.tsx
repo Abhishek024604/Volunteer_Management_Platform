@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, type ShiftItem } from '../api/client';
 import { CreateShiftModal } from '../components/CreateShiftModal';
+import { Modal } from '../components/Modal';
 import { getStateMeta, StateBadge } from '../components/StateBadge';
 import { useAuth } from '../context/AuthContext';
 import { formatShiftDate, formatShiftTimeRange, formatShortTimeRange, toOrgIsoDate } from '../utils/date';
@@ -48,6 +49,9 @@ export function SchedulePage() {
   const [sort, setSort] = useState('date');
   const [page, setPage] = useState(1);
   const [createOpen, setCreateOpen] = useState(() => searchParams.get('create') === '1');
+  const [assignShift, setAssignShift] = useState<ShiftItem | null>(null);
+  const [assignVolId, setAssignVolId] = useState('');
+  const [assignError, setAssignError] = useState('');
   const [banner, setBanner] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
   useEffect(() => {
@@ -69,6 +73,12 @@ export function SchedulePage() {
   const programsQuery = useQuery({
     queryKey: ['programs', false],
     queryFn: () => api.programs(false),
+  });
+
+  const volunteersQuery = useQuery({
+    queryKey: ['volunteers'],
+    queryFn: api.volunteers,
+    enabled: isCoordinator,
   });
 
   const shiftsQuery = useQuery({
@@ -116,6 +126,25 @@ export function SchedulePage() {
     onError: (err: Error) => setBanner({ type: 'error', text: err.message }),
   });
 
+  const assignMut = useMutation({
+    mutationFn: ({ shiftId, volunteerId }: { shiftId: string; volunteerId: string }) =>
+      api.signupShift(shiftId, volunteerId),
+    onSuccess: (res) => {
+      setBanner({
+        type: 'success',
+        text: `Assigned volunteer! Fill state is now ${getStateMeta(res.fillState).label} (${res.activeSignups} active).`,
+      });
+      setAssignShift(null);
+      setAssignError('');
+      qc.invalidateQueries({ queryKey: ['shifts'] });
+      qc.invalidateQueries({ queryKey: ['dashboard'] });
+      qc.invalidateQueries({ queryKey: ['alerts'] });
+      qc.invalidateQueries({ queryKey: ['shift'] });
+      qc.invalidateQueries({ queryKey: ['volunteers'] });
+    },
+    onError: (err: Error) => setAssignError(err.message),
+  });
+
   const visiblePrograms = programsQuery.data?.programs ?? [];
   const shifts = shiftsQuery.data?.items ?? [];
   const total = shiftsQuery.data?.total ?? 0;
@@ -144,6 +173,41 @@ export function SchedulePage() {
         </Link>
       );
     }
+
+    if (isCoordinator) {
+      if (s.fill_state === 'filled') {
+        return (
+          <Link
+            to={`/shifts/${s.id}`}
+            className="px-3 py-1.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] text-xs font-medium hover:bg-[#dff1f1]"
+          >
+            Manage
+          </Link>
+        );
+      }
+      return (
+        <div className="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setAssignShift(s);
+              setAssignVolId('');
+              setAssignError('');
+            }}
+            className="px-3 py-1.5 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium"
+          >
+            Assign
+          </button>
+          <Link
+            to={`/shifts/${s.id}`}
+            className="px-3 py-1.5 rounded-full border border-[#DCE4E8] hover:bg-[#F4F7F8] text-[#334155] text-xs font-medium"
+          >
+            Manage
+          </Link>
+        </div>
+      );
+    }
+
     if (s.is_signed_up) {
       return (
         <button
@@ -339,18 +403,20 @@ export function SchedulePage() {
           title="Filter by specific date"
         />
 
-        <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F4F7F8] text-xs font-medium text-[#334155] cursor-pointer">
-          <input
-            type="checkbox"
-            checked={mine}
-            onChange={(e) => {
-              setMine(e.target.checked);
-              setPage(1);
-            }}
-            className="accent-[#0E5B64]"
-          />
-          My signups
-        </label>
+        {!isCoordinator && (
+          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F4F7F8] text-xs font-medium text-[#334155] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={mine}
+              onChange={(e) => {
+                setMine(e.target.checked);
+                setPage(1);
+              }}
+              className="accent-[#0E5B64]"
+            />
+            My signups
+          </label>
+        )}
 
         <select
           value={sort}
@@ -589,6 +655,97 @@ export function SchedulePage() {
         onClose={() => setCreateOpen(false)}
         onCreated={(msg) => setBanner({ type: 'success', text: msg })}
       />
+
+      <Modal
+        open={Boolean(assignShift)}
+        onClose={() => setAssignShift(null)}
+        title="Assign Volunteer to Shift"
+        subtitle={
+          assignShift
+            ? `${assignShift.title || assignShift.location} • ${assignShift.program_name}`
+            : undefined
+        }
+      >
+        {assignShift && (() => {
+          const eligibleMembers = (volunteersQuery.data?.volunteers ?? []).filter((v) =>
+            v.programs.some((p) => p.id === assignShift.program_id)
+          );
+          const effectiveVolId =
+            assignVolId && eligibleMembers.some((v) => v.id === assignVolId)
+              ? assignVolId
+              : eligibleMembers[0]?.id ?? '';
+
+          return (
+            <div className="space-y-4 text-xs">
+              {assignError && (
+                <div className="rounded-xl px-3.5 py-2.5 bg-[#FDEEEE] border border-[#F5C2C0] text-[#991B1B] font-medium">
+                  {assignError}
+                </div>
+              )}
+
+              <div className="rounded-xl bg-[#F4F7F8] p-3 text-[#475569] space-y-0.5 tabular-nums">
+                <div className="font-semibold text-[#111827]">{formatShiftDate(assignShift.starts_at)}</div>
+                <div>
+                  {formatShiftTimeRange(assignShift.starts_at, assignShift.ends_at)} &bull;{' '}
+                  {assignShift.active_count} / {assignShift.required_headcount} filled
+                </div>
+              </div>
+
+              {eligibleMembers.length === 0 ? (
+                <div className="rounded-xl border border-[#E6ECEF] p-4 text-center text-[#64748B] space-y-2">
+                  <p>No volunteers belong to {assignShift.program_name} yet.</p>
+                  <Link
+                    to={`/programs/${assignShift.program_id}`}
+                    className="inline-block font-semibold text-[#0E5B64] hover:underline"
+                  >
+                    Add members in Program Detail &rarr;
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <div>
+                    <label className="block font-medium text-[#475569] mb-1">
+                      Select program member
+                    </label>
+                    <select
+                      value={effectiveVolId}
+                      onChange={(e) => setAssignVolId(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] font-medium"
+                    >
+                      {eligibleMembers.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.name} ({v.email})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setAssignShift(null)}
+                      className="px-4 py-2 rounded-full bg-white border border-[#DCE4E8] text-[#475569] font-medium"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={assignMut.isPending || !effectiveVolId}
+                      onClick={() => {
+                        setAssignError('');
+                        assignMut.mutate({ shiftId: assignShift.id, volunteerId: effectiveVolId });
+                      }}
+                      className="px-5 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white font-medium disabled:opacity-60"
+                    >
+                      {assignMut.isPending ? 'Assigning...' : 'Assign Volunteer'}
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })()}
+      </Modal>
     </div>
   );
 }
