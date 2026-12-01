@@ -81,7 +81,8 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
     const createSeedShift = async (opts: {
       programId: string;
       title: string;
-      dayOffset: number;
+      dayOffset?: number;
+      exactDate?: string;
       hour: number;
       minute?: number;
       durationMin: number;
@@ -91,10 +92,15 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       signups?: Array<{ userId: string; createdAtOffsetDays?: number; by?: string }>;
       note?: string;
     }) => {
-      const startDt = nowLocal
-        .startOf('day')
-        .plus({ days: opts.dayOffset })
-        .set({ hour: opts.hour, minute: opts.minute ?? 0, second: 0, millisecond: 0 });
+      const baseDay = opts.exactDate
+        ? DateTime.fromISO(opts.exactDate, { zone: orgTimezone }).startOf('day')
+        : nowLocal.startOf('day').plus({ days: opts.dayOffset ?? 0 });
+      const startDt = baseDay.set({
+        hour: opts.hour,
+        minute: opts.minute ?? 0,
+        second: 0,
+        millisecond: 0,
+      });
       const startsAt = startDt.toUTC().toJSDate();
       const endsAt = new Date(startsAt.getTime() + opts.durationMin * 60_000);
       const closedAt = opts.closed ? new Date(endsAt.getTime() + 15 * 60_000) : null;
@@ -102,9 +108,11 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       const sRes = await client.query<{ id: string }>(
         `INSERT INTO shifts (program_id, title, starts_at, duration_min, ends_at, location, required_headcount, closed_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+         ON CONFLICT (program_id, starts_at) WHERE deleted_at IS NULL DO NOTHING
          RETURNING id`,
         [opts.programId, opts.title, startsAt, opts.durationMin, endsAt, opts.location, opts.req, closedAt]
       );
+      if (sRes.rows.length === 0) return '';
       const shiftId = sRes.rows[0].id;
 
       await client.query(
@@ -309,6 +317,132 @@ export async function seedDatabase(pool: Pool, orgTimezone = env.ORG_TIMEZONE): 
       location: 'Northside Hub',
       req: 2,
       signups: [],
+    });
+
+    // Mid-December shifts (Dec 8 - Dec 14, 2026)
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Tuesday Pantry Restock',
+      exactDate: '2026-12-08',
+      hour: 9,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 4,
+      signups: [{ userId: jordanId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: tutorId,
+      title: 'Mid-Month Study Hall',
+      exactDate: '2026-12-10',
+      hour: 16,
+      durationMin: 120,
+      location: 'Central Library',
+      req: 3,
+      signups: [
+        { userId: hannahId, createdAtOffsetDays: 0 },
+        { userId: priyaId, createdAtOffsetDays: 0, by: mayaId },
+      ],
+    });
+
+    await createSeedShift({
+      programId: trailId,
+      title: 'Ridge Bridge Maintenance',
+      exactDate: '2026-12-12',
+      hour: 9,
+      durationMin: 240,
+      location: 'Cedar Ridge Park',
+      req: 4,
+      signups: [],
+    });
+
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Monday Pantry-to-Home Prep',
+      exactDate: '2026-12-14',
+      hour: 10,
+      durationMin: 180,
+      location: 'Northside Hub',
+      req: 3,
+      signups: [{ userId: marcusId, createdAtOffsetDays: 0 }],
+    });
+
+    // Shifts distributed across December 15, 2026 (morning through evening across all 4 programs)
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Mid-Month Pantry Receiving',
+      exactDate: '2026-12-15',
+      hour: 8,
+      durationMin: 180,
+      location: 'Oak St Warehouse',
+      req: 4,
+      signups: [
+        { userId: priyaId, createdAtOffsetDays: 0 },
+        { userId: marcusId, createdAtOffsetDays: 0, by: mayaId },
+      ],
+      note: 'Morning produce delivery arrives at 8:00 AM sharp.',
+    });
+
+    await createSeedShift({
+      programId: trailId,
+      title: 'Winter Mulching & Path Prep',
+      exactDate: '2026-12-15',
+      hour: 9,
+      durationMin: 180,
+      location: 'Cedar Ridge Park',
+      req: 3,
+      signups: [{ userId: liamId, createdAtOffsetDays: 0 }],
+      note: 'Meet by the West Trailhead tool shed.',
+    });
+
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Midday Hot Meal Dispatch',
+      exactDate: '2026-12-15',
+      hour: 11,
+      minute: 30,
+      durationMin: 150,
+      location: 'Northside Hub',
+      req: 2,
+      signups: [{ userId: marcusId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: pantryId,
+      title: 'Community Box Assembly',
+      exactDate: '2026-12-15',
+      hour: 14,
+      durationMin: 150,
+      location: 'Oak St Warehouse',
+      req: 3,
+      signups: [
+        { userId: jordanId, createdAtOffsetDays: 0 },
+        { userId: priyaId, createdAtOffsetDays: 0 },
+        { userId: marcusId, createdAtOffsetDays: 0, by: mayaId },
+      ],
+    });
+
+    await createSeedShift({
+      programId: tutorId,
+      title: 'STEM & Reading Workshop',
+      exactDate: '2026-12-15',
+      hour: 16,
+      durationMin: 120,
+      location: 'Central Library',
+      req: 3,
+      signups: [{ userId: hannahId, createdAtOffsetDays: 0 }],
+    });
+
+    await createSeedShift({
+      programId: mealsId,
+      title: 'Evening Wellness Check-In',
+      exactDate: '2026-12-15',
+      hour: 18,
+      durationMin: 120,
+      location: 'Northside Hub',
+      req: 2,
+      signups: [],
+      note: 'Evening delivery route for Northside seniors.',
     });
 
     // Archived program historical shift
