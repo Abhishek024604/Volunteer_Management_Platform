@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Dashboard UI Design (Page 1)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+    .nav-active-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #0E5B64;
+    }
+    .tile-open { background-color: #FDEEEE; border-left: 3px solid #D9534F; }
+    .tile-partial { background-color: #FDF6E9; border-left: 3px solid #D99B26; }
+    .tile-filled { background-color: #EDF7F7; border-left: 3px solid #0E6B74; }
+    .tile-closed { background-color: #EFEFFE; border-left: 3px solid #5B5CE6; }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-semibold text-sm shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+            <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+          </svg>
+        </div>
+        <span class="font-semibold text-[16px] tracking-tight text-[#0D1117]">Harbor</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobileRoleBtn" onclick="toggleRole()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E5B64] border border-[#CFE6E8]">
+          View: Coordinator
+        </button>
+        <button onclick="toggleDrawer()" class="p-2 rounded-lg border border-[#E6ECEF] text-[#475569]" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <div>
+        <!-- Brand -->
+        <div class="px-6 mb-7 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+              <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-[17px] leading-tight tracking-tight text-[#0D1117]">Harbor</div>
+            <div class="text-xs text-[#64748B]">Metro Mutual Aid</div>
+          </div>
+        </div>
+
+        <!-- Menu Group -->
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">Menu</div>
+        <nav class="space-y-1 mb-7">
+          <a href="page-1-dashboard.html" class="relative nav-active-rail flex items-center justify-between px-6 py-2.5 text-sm font-semibold text-[#0E5B64] bg-[#F4FAFA]">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Dashboard
+            </span>
+          </a>
+
+          <a href="page-2-schedule.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Schedule
+            </span>
+            <span id="sidebarQuickAdd" class="w-6 h-6 rounded-full bg-[#0D1117] text-white flex items-center justify-center text-xs font-semibold" title="Quick create shift">+</span>
+          </a>
+
+          <a href="page-3-programs.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+              Programs
+            </span>
+          </a>
+
+          <a href="page-5-alerts.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              Alerts
+            </span>
+            <span id="navAlertBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <!-- Organization Group -->
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">General</div>
+        <nav class="space-y-1">
+          <a id="navVolunteers" href="page-6-volunteers.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Volunteers
+          </a>
+          <a href="page-7-login.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#D9534F] hover:bg-[#FDEEEE]/60 transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Signature Teal Card (Functional Understaffing Focus) -->
+      <div class="px-5 mt-8">
+        <div class="brand-gradient rounded-2xl p-4 text-white shadow-sm">
+          <div id="focusCardTitle" class="text-sm font-semibold leading-snug">3 Shifts Understaffed</div>
+          <p id="focusCardSub" class="text-xs text-white/80 mt-1 leading-relaxed">5 volunteer spots open in the next 72 hours.</p>
+          <a href="page-5-alerts.html" class="mt-3.5 block w-full text-center py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors">
+            Review Alerts
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="hidden lg:flex items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+        <!-- Search -->
+        <div class="relative w-[360px] max-w-full">
+          <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" placeholder="Search shifts, programs, locations" class="w-full pl-10 pr-14 py-2 rounded-full bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 focus:bg-white focus:outline-none text-xs text-[#111827] placeholder-[#94A3B8]" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#64748B]">⌘F</span>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Interactive Mockup Role Toggle -->
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="btnCoord" onclick="setRole('coordinator')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all">
+              Coordinator
+            </button>
+            <button id="btnVol" onclick="setRole('volunteer')" class="px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+              Volunteer
+            </button>
+          </div>
+
+          <button class="w-9 h-9 rounded-full bg-[#F4F7F8] hover:bg-[#EAEFF2] flex items-center justify-center text-[#475569] relative" title="Understaffed alerts">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="w-2 h-2 rounded-full bg-[#D9534F] absolute top-2 right-2"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-[#E6ECEF]">
+            <div id="userAvatar" class="w-9 h-9 rounded-full bg-[#0E5B64] text-white flex items-center justify-center text-xs font-semibold">ML</div>
+            <div class="leading-tight">
+              <div id="userName" class="text-xs font-semibold text-[#111827]">Maya Lin</div>
+              <div id="userRoleLabel" class="text-xs text-[#64748B]">Lead Coordinator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1400px] w-full mx-auto space-y-6">
+        <!-- Page Title Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#0E5B64]">Dashboard</h1>
+            <p id="pageSubtitle" class="text-xs text-[#64748B] mt-1">All active programs &bull; America/Chicago timezone</p>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#DCE4E8] text-xs font-medium text-[#111827] shadow-2xs">
+              <svg class="w-4 h-4 text-[#0E5B64]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <span>Nov 30 – Dec 6, 2026</span>
+            </div>
+
+            <button id="exportCsvBtn" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#F8FAFB] text-xs font-medium text-[#334155]" title="Export roster CSV">
+              <svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              Export CSV
+            </button>
+
+            <button id="primaryPlusBtn" class="w-10 h-10 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white flex items-center justify-center shadow-sm transition-colors" title="Create Shift or Program">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Goal 8: 4 Headline KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#64748B]">Shifts this week</span>
+              <span class="w-8 h-8 rounded-xl bg-[#EDF7F7] text-[#0E5B64] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <span id="kpiTotal" class="text-[28px] font-semibold tracking-tight text-[#0D1117] tabular-nums">24</span>
+              <span id="kpiTotalSub" class="text-xs font-medium text-[#0E6B74] bg-[#EDF7F7] px-2.5 py-0.5 rounded-full">Across 4 programs</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#64748B]">Open shifts this week</span>
+              <span class="w-8 h-8 rounded-xl bg-[#FDEEEE] text-[#D9534F] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/>
+                </svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <span id="kpiOpen" class="text-[28px] font-semibold tracking-tight text-[#0D1117] tabular-nums">5</span>
+              <span id="kpiOpenSub" class="text-xs font-medium text-[#B91C1C] bg-[#FDEEEE] px-2.5 py-0.5 rounded-full">0 signups yet</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#64748B]">Signups made this week</span>
+              <span class="w-8 h-8 rounded-xl bg-[#FDF6E9] text-[#D99B26] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <span id="kpiSignups" class="text-[28px] font-semibold tracking-tight text-[#0D1117] tabular-nums">42</span>
+              <span id="kpiSignupsSub" class="text-xs font-medium text-[#0E6B74] bg-[#EDF7F7] px-2.5 py-0.5 rounded-full">+14% vs last wk</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#64748B]">Shifts closed this week</span>
+              <span class="w-8 h-8 rounded-xl bg-[#EFEFFE] text-[#5B5CE6] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="18" rx="2"/>
+                </svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <span id="kpiClosed" class="text-[28px] font-semibold tracking-tight text-[#0D1117] tabular-nums">9</span>
+              <span id="kpiClosedSub" class="text-xs font-medium text-[#4338CA] bg-[#EFEFFE] px-2.5 py-0.5 rounded-full">Logs locked</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: Fill State Breakdown + 8-Week Signups Chart -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Fill State Breakdown -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-sm font-semibold text-[#0D1117]">Shifts by Fill State</h2>
+                  <p class="text-xs text-[#64748B] mt-0.5">Derived live from active signups vs. headcount</p>
+                </div>
+                <a href="page-2-schedule.html" class="text-xs font-medium text-[#0E5B64] hover:underline">View all</a>
+              </div>
+
+              <!-- Proportion Bar -->
+              <div class="w-full h-3 rounded-full overflow-hidden flex bg-[#F1F5F9] mb-5" id="stateBar">
+                <div style="width: 21%" class="bg-[#D9534F]" title="Open: 5"></div>
+                <div style="width: 29%" class="bg-[#D99B26]" title="Partially Filled: 7"></div>
+                <div style="width: 12.5%" class="bg-[#0E6B74]" title="Filled: 3"></div>
+                <div style="width: 37.5%" class="bg-[#5B5CE6]" title="Closed: 9"></div>
+              </div>
+
+              <!-- Signature Left-Accented Tiles (matching Reference Shift Blocks) -->
+              <div class="grid grid-cols-2 gap-3" id="stateTiles">
+                <div class="tile-open rounded-xl p-3.5">
+                  <div class="text-xs font-medium text-[#B91C1C]">Open</div>
+                  <div class="mt-1 flex items-baseline justify-between">
+                    <span class="text-xl font-semibold text-[#111827] tabular-nums" id="stOpen">5</span>
+                    <span class="text-xs text-[#64748B] tabular-nums">0% filled</span>
+                  </div>
+                </div>
+                <div class="tile-partial rounded-xl p-3.5">
+                  <div class="text-xs font-medium text-[#A16207]">Partially Filled</div>
+                  <div class="mt-1 flex items-baseline justify-between">
+                    <span class="text-xl font-semibold text-[#111827] tabular-nums" id="stPartial">7</span>
+                    <span class="text-xs text-[#64748B] tabular-nums">12 spots left</span>
+                  </div>
+                </div>
+                <div class="tile-filled rounded-xl p-3.5">
+                  <div class="text-xs font-medium text-[#0E6B74]">Filled</div>
+                  <div class="mt-1 flex items-baseline justify-between">
+                    <span class="text-xl font-semibold text-[#111827] tabular-nums" id="stFilled">3</span>
+                    <span class="text-xs text-[#64748B] tabular-nums">100% staffed</span>
+                  </div>
+                </div>
+                <div class="tile-closed rounded-xl p-3.5">
+                  <div class="text-xs font-medium text-[#4338CA]">Closed</div>
+                  <div class="mt-1 flex items-baseline justify-between">
+                    <span class="text-xl font-semibold text-[#111827] tabular-nums" id="stClosed">9</span>
+                    <span class="text-xs text-[#64748B] tabular-nums">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#64748B]">
+              <span>Overall weekly fill rate</span>
+              <span id="fillRateText" class="font-semibold text-[#0E5B64] tabular-nums">78% (68 / 87 spots)</span>
+            </div>
+          </div>
+
+          <!-- 8-Week Signups Chart -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-sm font-semibold text-[#0D1117]">Signups per Week</h2>
+                <p class="text-xs text-[#64748B] mt-0.5">Last 8 weeks (zero-filled by org week)</p>
+              </div>
+              <div id="chartHoverReadout" class="px-3 py-1 rounded-full bg-[#F4F7F8] text-xs font-medium text-[#0E5B64] tabular-nums">
+                Hover a bar for details
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <div id="chartContainer" class="min-w-[460px] h-[210px] flex items-end justify-between gap-3 pt-6 pb-2 px-2 border-b border-[#E6ECEF] relative">
+                <!-- Bars rendered by JS -->
+              </div>
+              <div id="chartLabels" class="min-w-[460px] flex items-center justify-between gap-3 px-2 pt-2.5 text-xs text-[#64748B] tabular-nums">
+                <!-- Labels rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: Shifts by Program + Urgent Understaffed Alerts -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Shifts by Program -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E6ECEF] flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-[#0D1117]">Shifts by Program</h2>
+                <p class="text-xs text-[#64748B] mt-0.5">Active programs visible to your account</p>
+              </div>
+              <a href="page-3-programs.html" class="text-xs font-medium text-[#0E5B64] hover:underline">Manage programs</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#F1F5F9] text-xs font-medium text-[#64748B] bg-[#FAFCFC]">
+                    <th class="py-3 px-5">Program</th>
+                    <th class="py-3 px-3 text-right tabular-nums">Shifts</th>
+                    <th class="py-3 px-3 text-right tabular-nums">Open / Partial</th>
+                    <th class="py-3 px-3 text-right tabular-nums">Filled</th>
+                    <th class="py-3 px-5 text-right">Staffing</th>
+                  </tr>
+                </thead>
+                <tbody id="programTableBody" class="divide-y divide-[#F1F5F9] text-xs">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Understaffed Next 3 Days (Goal 10 Preview) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E6ECEF] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm font-semibold text-[#0D1117]">Needs Volunteers (Next 3 Days)</h2>
+                </div>
+                <a href="page-5-alerts.html" class="text-xs font-medium text-[#0E5B64] hover:underline">All alerts</a>
+              </div>
+
+              <div id="urgentList" class="space-y-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#F1F5F9] text-xs text-[#64748B] flex items-center justify-between">
+              <span>Dismissed alerts auto-return if a Filled shift drops.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="absolute inset-0 bg-black/30" onclick="toggleDrawer()"></div>
+    <div class="relative w-[260px] h-full bg-white p-5 flex flex-col justify-between shadow-xl">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-semibold text-base text-[#0D1117]">Harbor</span>
+          <button onclick="toggleDrawer()" class="text-xs text-[#64748B] px-2 py-1">Close</button>
+        </div>
+        <nav class="space-y-2 text-sm">
+          <a href="page-1-dashboard.html" class="block px-3 py-2 rounded-lg bg-[#EDF7F7] text-[#0E5B64] font-semibold">Dashboard</a>
+          <a href="page-2-schedule.html" class="block px-3 py-2 rounded-lg text-[#475569]">Schedule</a>
+          <a href="page-3-programs.html" class="block px-3 py-2 rounded-lg text-[#475569]">Programs</a>
+          <a href="page-5-alerts.html" class="block px-3 py-2 rounded-lg text-[#475569]">Alerts (3)</a>
+        </nav>
+      </div>
+      <div class="brand-gradient rounded-2xl p-4 text-white">
+        <div class="text-sm font-semibold">3 Shifts Understaffed</div>
+        <p class="text-xs text-white/80 mt-1">5 spots open in next 72h</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      coordinator: {
+        user: { initials: "ML", name: "Maya Lin", role: "Lead Coordinator" },
+        subtitle: "All 4 active programs • America/Chicago timezone",
+        kpis: { total: 24, totalSub: "Across 4 programs", open: 5, openSub: "0 signups yet", signups: 42, signupsSub: "+14% vs last wk", closed: 9, closedSub: "Logs locked" },
+        states: { open: 5, partial: 7, filled: 3, closed: 9, partialLeft: "12 spots left", rate: "78% (68 / 87 spots)" },
+        alertCount: 3,
+        focusTitle: "3 Shifts Understaffed",
+        focusSub: "5 volunteer spots open in the next 72 hours.",
+        weekly: [
+          { week: "Oct 12", count: 29 },
+          { week: "Oct 19", count: 34 },
+          { week: "Oct 26", count: 0 },
+          { week: "Nov 2", count: 31 },
+          { week: "Nov 9", count: 38 },
+          { week: "Nov 16", count: 35 },
+          { week: "Nov 23", count: 37 },
+          { week: "Nov 30", count: 42, current: true }
+        ],
+        programs: [
+          { name: "Community Food Pantry", loc: "Oak St Warehouse", shifts: 8, openPartial: 3, filled: 2, pct: 84, color: "#0E6B74" },
+          { name: "Weekend Trail Cleanup", loc: "Cedar Ridge Park", shifts: 6, openPartial: 4, filled: 0, pct: 61, color: "#D99B26" },
+          { name: "Youth Tutoring Drive", loc: "Central Library", shifts: 6, openPartial: 3, filled: 1, pct: 79, color: "#5B5CE6" },
+          { name: "Senior Meal Delivery", loc: "Northside Hub", shifts: 4, openPartial: 2, filled: 0, pct: 88, color: "#0E6B74" }
+        ],
+        urgent: [
+          { title: "Morning Pantry Packing", program: "Community Food Pantry", time: "Tomorrow, 8:00 AM – 11:00 AM", filled: 0, req: 4, state: "open" },
+          { title: "South Trail Clearing", program: "Weekend Trail Cleanup", time: "Thu Dec 3, 9:00 AM – 1:00 PM", filled: 2, req: 5, state: "partial" },
+          { title: "Reading Buddies Session", program: "Youth Tutoring Drive", time: "Thu Dec 3, 4:00 PM – 6:00 PM", filled: 1, req: 3, state: "partial" }
+        ]
+      },
+      volunteer: {
+        user: { initials: "JR", name: "Jordan Reed", role: "Volunteer (2 programs)" },
+        subtitle: "Scoped to your 2 member programs • America/Chicago timezone",
+        kpis: { total: 14, totalSub: "Your 2 programs", open: 2, openSub: "Needs volunteers", signups: 23, signupsSub: "Your programs", closed: 5, closedSub: "Completed" },
+        states: { open: 2, partial: 5, filled: 2, closed: 5, partialLeft: "7 spots left", rate: "81% (39 / 48 spots)" },
+        alertCount: 2,
+        focusTitle: "2 Member Shifts Need Help",
+        focusSub: "Open spots in Food Pantry & Trail Cleanup.",
+        weekly: [
+          { week: "Oct 12", count: 14 },
+          { week: "Oct 19", count: 18 },
+          { week: "Oct 26", count: 0 },
+          { week: "Nov 2", count: 16 },
+          { week: "Nov 9", count: 21 },
+          { week: "Nov 16", count: 19 },
+          { week: "Nov 23", count: 20 },
+          { week: "Nov 30", count: 23, current: true }
+        ],
+        programs: [
+          { name: "Community Food Pantry", loc: "Oak St Warehouse", shifts: 8, openPartial: 3, filled: 2, pct: 84, color: "#0E6B74" },
+          { name: "Weekend Trail Cleanup", loc: "Cedar Ridge Park", shifts: 6, openPartial: 4, filled: 0, pct: 61, color: "#D99B26" }
+        ],
+        urgent: [
+          { title: "Morning Pantry Packing", program: "Community Food Pantry", time: "Tomorrow, 8:00 AM – 11:00 AM", filled: 0, req: 4, state: "open" },
+          { title: "South Trail Clearing", program: "Weekend Trail Cleanup", time: "Thu Dec 3, 9:00 AM – 1:00 PM", filled: 2, req: 5, state: "partial" }
+        ]
+      }
+    };
+
+    let currentRole = "coordinator";
+
+    function toggleDrawer() {
+      document.getElementById("mobileDrawer").classList.toggle("hidden");
+    }
+
+    function toggleRole() {
+      setRole(currentRole === "coordinator" ? "volunteer" : "coordinator");
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      const d = DATA[role];
+      const isCoord = role === "coordinator";
+
+      // Topbar toggle styles
+      document.getElementById("btnCoord").className = isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("btnVol").className = !isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("mobileRoleBtn").textContent = "View: " + (isCoord ? "Coordinator" : "Volunteer");
+
+      // Coordinator-only controls
+      document.getElementById("primaryPlusBtn").style.display = isCoord ? "flex" : "none";
+      document.getElementById("sidebarQuickAdd").style.display = isCoord ? "flex" : "none";
+      document.getElementById("exportCsvBtn").style.display = isCoord ? "inline-flex" : "none";
+      document.getElementById("navVolunteers").style.display = isCoord ? "flex" : "none";
+
+      // User & KPIs
+      document.getElementById("userAvatar").textContent = d.user.initials;
+      document.getElementById("userName").textContent = d.user.name;
+      document.getElementById("userRoleLabel").textContent = d.user.role;
+      document.getElementById("pageSubtitle").textContent = d.subtitle;
+      document.getElementById("navAlertBadge").textContent = d.alertCount;
+      document.getElementById("focusCardTitle").textContent = d.focusTitle;
+      document.getElementById("focusCardSub").textContent = d.focusSub;
+
+      document.getElementById("kpiTotal").textContent = d.kpis.total;
+      document.getElementById("kpiTotalSub").textContent = d.kpis.totalSub;
+      document.getElementById("kpiOpen").textContent = d.kpis.open;
+      document.getElementById("kpiOpenSub").textContent = d.kpis.openSub;
+      document.getElementById("kpiSignups").textContent = d.kpis.signups;
+      document.getElementById("kpiSignupsSub").textContent = d.kpis.signupsSub;
+      document.getElementById("kpiClosed").textContent = d.kpis.closed;
+      document.getElementById("kpiClosedSub").textContent = d.kpis.closedSub;
+
+      // States
+      const total = d.states.open + d.states.partial + d.states.filled + d.states.closed;
+      const bar = document.getElementById("stateBar");
+      bar.children[0].style.width = (d.states.open / total * 100) + "%";
+      bar.children[1].style.width = (d.states.partial / total * 100) + "%";
+      bar.children[2].style.width = (d.states.filled / total * 100) + "%";
+      bar.children[3].style.width = (d.states.closed / total * 100) + "%";
+
+      document.getElementById("stOpen").textContent = d.states.open;
+      document.getElementById("stPartial").textContent = d.states.partial;
+      document.getElementById("stFilled").textContent = d.states.filled;
+      document.getElementById("stClosed").textContent = d.states.closed;
+      document.getElementById("fillRateText").textContent = d.states.rate;
+
+      // Chart
+      const maxVal = Math.max(...d.weekly.map(w => w.count), 10);
+      const chartContainer = document.getElementById("chartContainer");
+      const chartLabels = document.getElementById("chartLabels");
+      chartContainer.innerHTML = "";
+      chartLabels.innerHTML = "";
+
+      d.weekly.forEach(item => {
+        const pct = Math.max((item.count / maxVal) * 100, item.count === 0 ? 3 : 8);
+        const col = document.createElement("div");
+        col.className = "flex-1 flex flex-col items-center justify-end h-full group cursor-pointer";
+        const barColor = item.current ? "bg-[#0E5B64]" : (item.count === 0 ? "bg-[#E2E8F0]" : "bg-[#CFE6E8] group-hover:bg-[#16727C]");
+        col.innerHTML = `
+          <span class="text-xs font-medium text-[#475569] mb-1.5 tabular-nums opacity-80 group-hover:opacity-100">${item.count}</span>
+          <div style="height: ${pct}%" class="w-full max-w-[38px] rounded-t-lg ${barColor} transition-all"></div>
+        `;
+        col.onmouseenter = () => {
+          document.getElementById("chartHoverReadout").textContent = `${item.week}: ${item.count} signups`;
+        };
+        chartContainer.appendChild(col);
+
+        const lbl = document.createElement("div");
+        lbl.className = "flex-1 text-center truncate " + (item.current ? "font-semibold text-[#0E5B64]" : "");
+        lbl.textContent = item.week;
+        chartLabels.appendChild(lbl);
+      });
+
+      // Programs Table
+      const tbody = document.getElementById("programTableBody");
+      tbody.innerHTML = d.programs.map(p => `
+        <tr class="hover:bg-[#F8FAFB] transition-colors">
+          <td class="py-3.5 px-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span>
+              <div>
+                <div class="font-semibold text-[#111827]">${p.name}</div>
+                <div class="text-xs text-[#64748B]">${p.loc}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3.5 px-3 text-right font-medium text-[#111827] tabular-nums">${p.shifts}</td>
+          <td class="py-3.5 px-3 text-right tabular-nums">
+            <span class="px-2 py-0.5 rounded-full bg-[#FDF6E9] text-[#A16207] font-medium">${p.openPartial}</span>
+          </td>
+          <td class="py-3.5 px-3 text-right tabular-nums">
+            <span class="px-2 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] font-medium">${p.filled}</span>
+          </td>
+          <td class="py-3.5 px-5 text-right">
+            <div class="inline-flex items-center gap-2 justify-end">
+              <div class="w-16 h-1.5 rounded-full bg-[#EAEFF2] overflow-hidden">
+                <div class="h-full rounded-full bg-[#0E5B64]" style="width:${p.pct}%"></div>
+              </div>
+              <span class="font-medium text-[#334155] tabular-nums w-8 text-right">${p.pct}%</span>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      // Urgent Alerts List
+      const urgentList = document.getElementById("urgentList");
+      urgentList.innerHTML = d.urgent.map(u => {
+        const cls = u.state === "open" ? "tile-open" : "tile-partial";
+        const badgeCls = u.state === "open" ? "text-[#B91C1C]" : "text-[#A16207]";
+        const actionText = isCoord ? "Dismiss" : "Sign up";
+        return `
+          <div class="${cls} rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-[#111827] truncate">${u.title}</div>
+              <div class="text-xs text-[#475569] mt-0.5">${u.program} &bull; ${u.time}</div>
+              <div class="text-xs font-medium ${badgeCls} mt-1 tabular-nums">${u.filled} / ${u.req} volunteers filled</div>
+            </div>
+            <button class="shrink-0 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white border border-black/10 text-xs font-medium text-[#111827] transition-colors">
+              ${actionText}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    setRole("coordinator");
+  </script>
+</body>
+</html>

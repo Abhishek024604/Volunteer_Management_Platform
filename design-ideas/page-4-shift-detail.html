@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Shift Detail &amp; Timeline UI Design (Page 4)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+    .nav-active-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #0E5B64;
+    }
+    .tile-open { background-color: #FDEEEE; border-left: 3px solid #D9534F; }
+    .tile-partial { background-color: #FDF6E9; border-left: 3px solid #D99B26; }
+    .tile-filled { background-color: #EDF7F7; border-left: 3px solid #0E6B74; }
+    .tile-closed { background-color: #EFEFFE; border-left: 3px solid #5B5CE6; }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-semibold text-sm shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+            <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+          </svg>
+        </div>
+        <span class="font-semibold text-[16px] tracking-tight text-[#0D1117]">Harbor</span>
+      </div>
+      <button id="mobileRoleBtn" onclick="toggleRole()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E5B64] border border-[#CFE6E8]">
+        View: Coordinator
+      </button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <div>
+        <div class="px-6 mb-7 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+              <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-[17px] leading-tight tracking-tight text-[#0D1117]">Harbor</div>
+            <div class="text-xs text-[#64748B]">Metro Mutual Aid</div>
+          </div>
+        </div>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">Menu</div>
+        <nav class="space-y-1 mb-7">
+          <a href="page-1-dashboard.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Dashboard
+            </span>
+          </a>
+
+          <a href="page-2-schedule.html" class="relative nav-active-rail flex items-center justify-between px-6 py-2.5 text-sm font-semibold text-[#0E5B64] bg-[#F4FAFA]">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Schedule
+            </span>
+          </a>
+
+          <a href="page-3-programs.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+              Programs
+            </span>
+          </a>
+
+          <a href="page-5-alerts.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              Alerts
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">General</div>
+        <nav class="space-y-1">
+          <a id="navVolunteers" href="page-6-volunteers.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Volunteers
+          </a>
+          <a href="page-7-login.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#D9534F] hover:bg-[#FDEEEE]/60 transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-5 mt-8">
+        <div class="brand-gradient rounded-2xl p-4 text-white shadow-sm">
+          <div class="text-sm font-semibold leading-snug">3 Shifts Understaffed</div>
+          <p class="text-xs text-white/80 mt-1 leading-relaxed">5 volunteer spots open in the next 72 hours.</p>
+          <a href="page-5-alerts.html" class="mt-3.5 block w-full text-center py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors">
+            Review Alerts
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="hidden lg:flex items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+        <div class="relative w-[360px] max-w-full">
+          <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" placeholder="Search shifts, programs, locations..." class="w-full pl-10 pr-14 py-2 rounded-full bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 focus:bg-white focus:outline-none text-xs text-[#111827] placeholder-[#94A3B8]" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#64748B]">⌘F</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="btnCoord" onclick="setRole('coordinator')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all">
+              Coordinator
+            </button>
+            <button id="btnVol" onclick="setRole('volunteer')" class="px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+              Volunteer
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 pl-3 border-l border-[#E6ECEF]">
+            <div id="userAvatar" class="w-9 h-9 rounded-full bg-[#0E5B64] text-white flex items-center justify-center text-xs font-semibold">ML</div>
+            <div class="leading-tight">
+              <div id="userName" class="text-xs font-semibold text-[#111827]">Maya Lin</div>
+              <div id="userRoleLabel" class="text-xs text-[#64748B]">Lead Coordinator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1400px] w-full mx-auto space-y-5">
+        <!-- Mockup Clock Simulator Bar (for testing Goal 4 Close Rule) -->
+        <div class="bg-white rounded-2xl border border-[#E6ECEF] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs text-[#64748B]">
+            <span class="font-semibold text-[#0E5B64]">Lifecycle Simulator:</span>
+            <span>Test closing a shift before vs. after its scheduled <code class="px-1.5 py-0.5 rounded bg-[#F4F7F8] text-[#111827]">ends_at</code></span>
+          </div>
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="clockBeforeBtn" onclick="setClock(false)" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all">
+              Before ends_at (Upcoming)
+            </button>
+            <button id="clockAfterBtn" onclick="setClock(true)" class="px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+              After ends_at (Elapsed)
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedbackBanner" class="hidden rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border">
+          <div class="flex items-center gap-2.5">
+            <span id="feedbackDot" class="w-2 h-2 rounded-full shrink-0"></span>
+            <span id="feedbackText" class="font-medium"></span>
+          </div>
+          <button onclick="hideBanner()" class="text-xs font-semibold underline shrink-0">Dismiss</button>
+        </div>
+
+        <!-- Shift Summary Header Card -->
+        <section class="bg-white rounded-2xl border border-[#E6ECEF] p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-[#64748B] mb-2">
+                <a href="page-2-schedule.html" class="font-medium text-[#0E5B64] hover:underline">&larr; Schedule</a>
+                <span>/</span>
+                <span>Community Food Pantry</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-semibold tracking-tight text-[#0D1117]">Weekend Bulk Unload</h1>
+                <span id="shiftStatePill" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF6E9] text-[#A16207]">Partially Filled</span>
+              </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="flex flex-wrap items-center gap-2" id="headerActions">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Metadata Strip + Fill Progress -->
+          <div class="mt-6 pt-5 border-t border-[#F1F5F9] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+            <div>
+              <div class="text-[#64748B]">Date</div>
+              <div class="font-semibold text-[#111827] mt-0.5 tabular-nums">Sat, Dec 5, 2026</div>
+            </div>
+            <div>
+              <div class="text-[#64748B]">Time Window</div>
+              <div class="font-semibold text-[#111827] mt-0.5 tabular-nums">9:00 AM – 12:00 PM (180 min)</div>
+            </div>
+            <div>
+              <div class="text-[#64748B]">Location</div>
+              <div class="font-semibold text-[#111827] mt-0.5">Oak St Warehouse</div>
+            </div>
+            <div>
+              <div class="text-[#64748B]">Required Headcount</div>
+              <div id="headcountReadout" class="font-semibold text-[#111827] mt-0.5 tabular-nums">2 / 3 volunteers</div>
+            </div>
+            <div class="flex flex-col justify-center">
+              <div class="flex items-center justify-between text-[#64748B] mb-1.5">
+                <span>Fill Progress</span>
+                <span id="fillPctText" class="font-semibold text-[#0E5B64] tabular-nums">67%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#EAEFF2] overflow-hidden">
+                <div id="fillBar" class="h-full rounded-full bg-[#D99B26] transition-all" style="width: 67%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2-Column Workspace: Roster + Immutable Timeline -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- LEFT: Active Roster (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E6ECEF] flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-[#0D1117]">Shift Roster</h2>
+                <p id="rosterSub" class="text-xs text-[#64748B] mt-0.5 tabular-nums">2 active signups &bull; 1 spot remaining</p>
+              </div>
+            </div>
+
+            <!-- Coordinator: Sign up a member volunteer -->
+            <div id="coordAddVolunteerBox" class="px-5 py-3.5 bg-[#FAFCFC] border-b border-[#E6ECEF] space-y-2">
+              <label class="block text-xs font-medium text-[#475569]">Sign up a volunteer on their behalf</label>
+              <div class="flex items-center gap-2">
+                <select id="memberPicker" class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#DCE4E8] text-xs text-[#111827]">
+                  <option value="Marcus Vance|true">Marcus Vance (Program Member)</option>
+                  <option value="Tessa Cho|true">Tessa Cho (Program Member)</option>
+                  <option value="Hannah Kim|false">Hannah Kim (Not a member — tests Goal 5)</option>
+                </select>
+                <button onclick="coordSignUpMember()" class="px-4 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium shrink-0">
+                  Assign
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Signups List -->
+            <div id="rosterList" class="divide-y divide-[#F1F5F9]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT: Immutable Audit Timeline (7 cols, Goal 9) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E6ECEF] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold text-[#0D1117]">Shift History</h2>
+                <p class="text-xs text-[#64748B] mt-0.5">Every creation, fill-state transition, signup, cancellation, and note</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F7F8] border border-[#DCE4E8] text-xs font-medium text-[#475569]">
+                <svg class="w-3.5 h-3.5 text-[#0E5B64]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                Append-only &bull; Immutable
+              </span>
+            </div>
+
+            <!-- Coordinator Note Composer -->
+            <div id="noteComposer" class="px-5 py-4 bg-[#FAFCFC] border-b border-[#E6ECEF]">
+              <label class="block text-xs font-medium text-[#475569] mb-2">Add coordinator note (permanent once posted)</label>
+              <div class="flex gap-2">
+                <input id="noteInput" type="text" placeholder="e.g., Loading dock B opens at 8:45 AM; bring work gloves." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#DCE4E8] focus:border-[#0E5B64] focus:outline-none text-xs text-[#111827]" />
+                <button onclick="addNote()" class="px-4 py-2 rounded-full bg-[#0E5B64] hover:bg-[#0B4A52] text-white text-xs font-medium shrink-0">
+                  Post Note
+                </button>
+              </div>
+            </div>
+
+            <!-- Timeline Feed -->
+            <div class="p-5">
+              <ol id="timelineFeed" class="relative border-l-2 border-[#E6ECEF] ml-3 space-y-5">
+                <!-- Populated by JS -->
+              </ol>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Coordinator Edit Shift Modal (Headcount Invariant Demo) -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-[#0D1117]/40 backdrop-blur-[1px]" onclick="closeEditModal()"></div>
+    <div class="relative w-full max-w-md bg-white rounded-2xl border border-[#E6ECEF] shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#E6ECEF] flex items-center justify-between">
+        <h3 class="text-base font-semibold text-[#0E5B64]">Edit Shift Details</h3>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-[#F4F7F8] text-[#475569] text-xs font-semibold">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div>
+          <label class="block font-medium text-[#475569] mb-1">Location</label>
+          <input id="editLoc" type="text" value="Oak St Warehouse" class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827]" />
+        </div>
+        <div>
+          <label class="block font-medium text-[#475569] mb-1">Required headcount (try lowering below active signups)</label>
+          <input id="editReq" type="number" min="1" value="3" class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] tabular-nums" />
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-[#E6ECEF] bg-[#FAFCFC] flex justify-end gap-2">
+        <button onclick="closeEditModal()" class="px-4 py-2 rounded-full bg-white border border-[#DCE4E8] text-xs font-medium text-[#475569]">Cancel</button>
+        <button onclick="saveEdit()" class="px-5 py-2 rounded-full bg-[#0D1117] text-white text-xs font-medium">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRole = "coordinator";
+    let isAfterEnd = false;
+
+    let shift = {
+      req: 3,
+      closed: false,
+      signups: [
+        { name: "Jordan Reed", initials: "JR", by: "Self-signup", at: "Nov 30, 9:14 AM" },
+        { name: "Priya Nair", initials: "PN", by: "Added by Maya Lin", at: "Nov 30, 2:40 PM" }
+      ],
+      events: [
+        { type: "note", actor: "Maya Lin", time: "Dec 1, 10:05 AM", text: "Loading dock B opens at 8:45 AM; steel-toe boots recommended." },
+        { type: "signup", actor: "Maya Lin", subject: "Priya Nair", time: "Nov 30, 2:40 PM" },
+        { type: "state", actor: "System", oldState: "Open", newState: "Partially Filled", time: "Nov 30, 9:14 AM" },
+        { type: "signup", actor: "Jordan Reed", subject: "Jordan Reed", time: "Nov 30, 9:14 AM" },
+        { type: "created", actor: "Maya Lin", time: "Nov 29, 4:00 PM", text: "Created shift with required headcount 3 (initial state: Open)." }
+      ]
+    };
+
+    function getFillState() {
+      if (shift.closed) return "closed";
+      const n = shift.signups.length;
+      if (n === 0) return "open";
+      if (n < shift.req) return "partial";
+      return "filled";
+    }
+
+    function stateMeta(st) {
+      return {
+        open: { label: "Open", pill: "bg-[#FDEEEE] text-[#B91C1C]", bar: "#D9534F" },
+        partial: { label: "Partially Filled", pill: "bg-[#FDF6E9] text-[#A16207]", bar: "#D99B26" },
+        filled: { label: "Filled", pill: "bg-[#EDF7F7] text-[#0E6B74]", bar: "#0E6B74" },
+        closed: { label: "Closed", pill: "bg-[#EFEFFE] text-[#4338CA]", bar: "#5B5CE6" }
+      }[st];
+    }
+
+    function toggleRole() { setRole(currentRole === "coordinator" ? "volunteer" : "coordinator"); }
+
+    function setRole(role) {
+      currentRole = role;
+      const isCoord = role === "coordinator";
+      document.getElementById("btnCoord").className = isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("btnVol").className = !isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("mobileRoleBtn").textContent = "View: " + (isCoord ? "Coordinator" : "Volunteer");
+
+      document.getElementById("userAvatar").textContent = isCoord ? "ML" : "JR";
+      document.getElementById("userName").textContent = isCoord ? "Maya Lin" : "Jordan Reed";
+      document.getElementById("userRoleLabel").textContent = isCoord ? "Lead Coordinator" : "Volunteer (Member)";
+      document.getElementById("navVolunteers").style.display = isCoord ? "flex" : "none";
+      document.getElementById("coordAddVolunteerBox").style.display = (isCoord && !shift.closed) ? "block" : "none";
+      document.getElementById("noteComposer").style.display = isCoord ? "block" : "none";
+      hideBanner();
+      render();
+    }
+
+    function setClock(after) {
+      isAfterEnd = after;
+      document.getElementById("clockBeforeBtn").className = !after
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("clockAfterBtn").className = after
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      hideBanner();
+      render();
+    }
+
+    function showBanner(type, msg) {
+      const el = document.getElementById("feedbackBanner");
+      const dot = document.getElementById("feedbackDot");
+      const txt = document.getElementById("feedbackText");
+      el.classList.remove("hidden");
+      if (type === "error") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#FDEEEE] border-[#F5C2C0] text-[#991B1B]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#D9534F]";
+      } else if (type === "success") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#EDF7F7] border-[#BBE0E3] text-[#0E5B64]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E6B74]";
+      } else {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-white border-[#DCE4E8] text-[#111827]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E5B64]";
+      }
+      txt.textContent = msg;
+    }
+    function hideBanner() { document.getElementById("feedbackBanner").classList.add("hidden"); }
+
+    function logStateChangeIfNeeded(prevSt, nextSt, actor) {
+      if (prevSt !== nextSt) {
+        shift.events.unshift({
+          type: "state",
+          actor,
+          oldState: stateMeta(prevSt).label,
+          newState: stateMeta(nextSt).label,
+          time: "Just now"
+        });
+      }
+    }
+
+    function volunteerToggleSelf() {
+      if (shift.closed) {
+        showBanner("error", "Rejected (409): Shift is Closed — signups and cancellations are locked.");
+        return;
+      }
+      const prev = getFillState();
+      const idx = shift.signups.findIndex(s => s.name === "Jordan Reed");
+      if (idx >= 0) {
+        shift.signups.splice(idx, 1);
+        shift.events.unshift({ type: "cancel", actor: "Jordan Reed", subject: "Jordan Reed", time: "Just now" });
+        const next = getFillState();
+        logStateChangeIfNeeded(prev, next, "System");
+        showBanner("success", `Cancelled your signup. Fill state re-derived to ${stateMeta(next).label}.`);
+      } else {
+        if (prev === "filled") {
+          showBanner("error", "Rejected (409): Shift is already Filled.");
+          return;
+        }
+        shift.signups.push({ name: "Jordan Reed", initials: "JR", by: "Self-signup", at: "Just now" });
+        shift.events.unshift({ type: "signup", actor: "Jordan Reed", subject: "Jordan Reed", time: "Just now" });
+        const next = getFillState();
+        logStateChangeIfNeeded(prev, next, "System");
+        showBanner("success", `Signed up for shift! Fill state derived to ${stateMeta(next).label}.`);
+      }
+      render();
+    }
+
+    function coordSignUpMember() {
+      if (shift.closed) {
+        showBanner("error", "Rejected (409): Shift is Closed — cannot add signups.");
+        return;
+      }
+      const [name, isMemberStr] = document.getElementById("memberPicker").value.split("|");
+      if (isMemberStr !== "true") {
+        showBanner("error", `Rejected (422): ${name} is not a member of Community Food Pantry. Add them to the program first.`);
+        return;
+      }
+      if (shift.signups.some(s => s.name === name)) {
+        showBanner("error", `Rejected (409): ${name} is already signed up for this shift.`);
+        return;
+      }
+      const prev = getFillState();
+      if (prev === "filled") {
+        showBanner("error", `Rejected (409): Shift is already Filled (${shift.signups.length}/${shift.req}).`);
+        return;
+      }
+      const initials = name.split(" ").map(x => x[0]).join("");
+      shift.signups.push({ name, initials, by: "Added by Maya Lin", at: "Just now" });
+      shift.events.unshift({ type: "signup", actor: "Maya Lin", subject: name, time: "Just now" });
+      const next = getFillState();
+      logStateChangeIfNeeded(prev, next, "System");
+      showBanner("success", `Assigned ${name} to shift. Logged signup & state transition.`);
+      render();
+    }
+
+    function cancelVolunteer(name) {
+      if (shift.closed) {
+        showBanner("error", "Rejected (409): Shift is Closed — cancellations are locked.");
+        return;
+      }
+      const actor = currentRole === "coordinator" ? "Maya Lin" : "Jordan Reed";
+      const prev = getFillState();
+      shift.signups = shift.signups.filter(s => s.name !== name);
+      shift.events.unshift({ type: "cancel", actor, subject: name, time: "Just now" });
+      const next = getFillState();
+      logStateChangeIfNeeded(prev, next, "System");
+      showBanner("success", `Cancelled signup for ${name}. Fill state re-derived to ${stateMeta(next).label}.`);
+      render();
+    }
+
+    function closeShift() {
+      if (shift.closed) return;
+      if (!isAfterEnd) {
+        showBanner("error", "Rejected (409): Cannot close shift before its scheduled end time (Sat Dec 5, 12:00 PM). Toggle 'After ends_at' above to simulate.");
+        return;
+      }
+      const prev = getFillState();
+      shift.closed = true;
+      logStateChangeIfNeeded(prev, "closed", "Maya Lin");
+      showBanner("success", "Shift closed and locked. No further signups, cancellations, or edits are permitted.");
+      render();
+    }
+
+    function openEditModal() {
+      if (shift.closed) {
+        showBanner("error", "Rejected (409): Closed shifts cannot be edited.");
+        return;
+      }
+      document.getElementById("editReq").value = shift.req;
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+    function closeEditModal() { document.getElementById("editModal").classList.add("hidden"); }
+
+    function saveEdit() {
+      const nextReq = parseInt(document.getElementById("editReq").value, 10);
+      if (isNaN(nextReq) || nextReq < shift.signups.length) {
+        closeEditModal();
+        showBanner("error", `Rejected (422): Cannot lower required headcount to ${nextReq} below active signup count (${shift.signups.length}).`);
+        return;
+      }
+      const prev = getFillState();
+      shift.req = nextReq;
+      const next = getFillState();
+      logStateChangeIfNeeded(prev, next, "Maya Lin");
+      closeEditModal();
+      showBanner("success", `Updated required headcount to ${nextReq}. Fill state: ${stateMeta(next).label}.`);
+      render();
+    }
+
+    function addNote() {
+      const input = document.getElementById("noteInput");
+      const val = input.value.trim();
+      if (!val) return;
+      shift.events.unshift({ type: "note", actor: "Maya Lin", time: "Just now", text: val });
+      input.value = "";
+      showBanner("success", "Coordinator note appended to immutable shift_events log.");
+      render();
+    }
+
+    function render() {
+      const isCoord = currentRole === "coordinator";
+      const st = getFillState();
+      const meta = stateMeta(st);
+      const n = shift.signups.length;
+      const pct = Math.min(100, Math.round((n / shift.req) * 100));
+
+      document.getElementById("shiftStatePill").textContent = meta.label;
+      document.getElementById("shiftStatePill").className = `px-3 py-1 rounded-full text-xs font-semibold ${meta.pill}`;
+      document.getElementById("headcountReadout").textContent = `${n} / ${shift.req} volunteers`;
+      document.getElementById("fillPctText").textContent = `${pct}%`;
+      document.getElementById("fillBar").style.width = `${pct}%`;
+      document.getElementById("fillBar").style.backgroundColor = meta.bar;
+      document.getElementById("rosterSub").textContent = `${n} active signup${n === 1 ? "" : "s"} • ${Math.max(0, shift.req - n)} spot${shift.req - n === 1 ? "" : "s"} remaining`;
+      document.getElementById("coordAddVolunteerBox").style.display = (isCoord && !shift.closed) ? "block" : "none";
+
+      // Header Actions
+      const actions = document.getElementById("headerActions");
+      if (isCoord) {
+        actions.innerHTML = `
+          <button onclick="openEditModal()" class="px-4 py-2 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#F8FAFB] text-xs font-medium text-[#334155]">
+            Edit Shift
+          </button>
+          <button onclick="closeShift()" class="px-4 py-2 rounded-full ${shift.closed ? "bg-[#EFEFFE] text-[#4338CA]" : "bg-[#0D1117] hover:bg-[#1E293B] text-white"} text-xs font-medium">
+            ${shift.closed ? "Shift Closed" : "Close Shift"}
+          </button>
+          <button onclick="showBanner('info', 'Soft-deletes shift (sets deleted_at), cancels active signups to free overlap locks, and hides shift everywhere.')" class="px-3.5 py-2 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#FDEEEE] hover:text-[#B91C1C] hover:border-[#F5C2C0] text-xs font-medium text-[#64748B]">
+            Delete
+          </button>
+        `;
+      } else {
+        const mine = shift.signups.some(s => s.name === "Jordan Reed");
+        if (shift.closed) {
+          actions.innerHTML = `<span class="px-4 py-2 rounded-full bg-[#EFEFFE] text-[#4338CA] text-xs font-semibold">Closed &amp; Locked</span>`;
+        } else if (mine) {
+          actions.innerHTML = `<button onclick="volunteerToggleSelf()" class="px-4 py-2 rounded-full bg-[#FDEEEE] border border-[#F5C2C0] text-[#B91C1C] text-xs font-medium hover:bg-[#fbdcdc]">Cancel My Signup</button>`;
+        } else {
+          actions.innerHTML = `<button onclick="volunteerToggleSelf()" class="px-5 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium">Sign Up for Shift</button>`;
+        }
+      }
+
+      // Roster
+      const rosterEl = document.getElementById("rosterList");
+      if (shift.signups.length === 0) {
+        rosterEl.innerHTML = `<div class="p-6 text-center text-xs text-[#64748B]">No active signups yet.</div>`;
+      } else {
+        rosterEl.innerHTML = shift.signups.map(s => {
+          const canCancel = !shift.closed && (isCoord || s.name === "Jordan Reed");
+          return `
+            <div class="px-5 py-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-[#EDF7F7] text-[#0E5B64] flex items-center justify-center text-xs font-semibold shrink-0">${s.initials}</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-[#111827] truncate">${s.name}</div>
+                  <div class="text-xs text-[#64748B] truncate">${s.by} &bull; ${s.at}</div>
+                </div>
+              </div>
+              ${canCancel ? `<button onclick="cancelVolunteer('${s.name}')" class="px-3 py-1 rounded-full border border-[#DCE4E8] hover:bg-[#FDEEEE] hover:text-[#B91C1C] hover:border-[#F5C2C0] text-xs font-medium text-[#475569] shrink-0">Cancel</button>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Timeline (No edit/delete controls anywhere)
+      const feedEl = document.getElementById("timelineFeed");
+      feedEl.innerHTML = shift.events.map(ev => {
+        let dotColor = "bg-[#0E5B64]";
+        let body = "";
+        if (ev.type === "state") {
+          dotColor = "bg-[#D99B26]";
+          body = `<div class="text-xs font-medium text-[#111827]">Fill state changed: <span class="px-2 py-0.5 rounded-full bg-[#F4F7F8] text-[#475569]">${ev.oldState}</span> &rarr; <span class="px-2 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E5B64] font-semibold">${ev.newState}</span></div>`;
+        } else if (ev.type === "signup") {
+          dotColor = "bg-[#0E6B74]";
+          body = `<div class="text-xs text-[#111827]"><strong>${ev.actor}</strong> signed up <strong>${ev.subject}</strong></div>`;
+        } else if (ev.type === "cancel") {
+          dotColor = "bg-[#D9534F]";
+          body = `<div class="text-xs text-[#111827]"><strong>${ev.actor}</strong> cancelled signup for <strong>${ev.subject}</strong></div>`;
+        } else if (ev.type === "note") {
+          dotColor = "bg-[#5B5CE6]";
+          body = `
+            <div class="text-xs font-medium text-[#111827] mb-1">Coordinator note by ${ev.actor}</div>
+            <div class="p-3 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-xs text-[#334155] leading-relaxed">${ev.text}</div>
+          `;
+        } else {
+          body = `<div class="text-xs text-[#111827]"><strong>${ev.actor}</strong> &bull; ${ev.text}</div>`;
+        }
+        return `
+          <li class="pl-5 relative">
+            <span class="w-2.5 h-2.5 rounded-full ${dotColor} ring-4 ring-white absolute -left-[6px] top-1"></span>
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <span class="text-xs text-[#94A3B8] uppercase tracking-wider font-semibold">${ev.type}</span>
+              <span class="text-xs text-[#94A3B8] tabular-nums">${ev.time}</span>
+            </div>
+            ${body}
+          </li>
+        `;
+      }).join("");
+    }
+
+    setRole("coordinator");
+  </script>
+</body>
+</html>

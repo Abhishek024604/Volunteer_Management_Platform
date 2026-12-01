@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Schedule &amp; Shifts UI Design (Page 2)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+    .nav-active-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #0E5B64;
+    }
+    .tile-open { background-color: #FDEEEE; border-left: 3px solid #D9534F; }
+    .tile-partial { background-color: #FDF6E9; border-left: 3px solid #D99B26; }
+    .tile-filled { background-color: #EDF7F7; border-left: 3px solid #0E6B74; }
+    .tile-closed { background-color: #EFEFFE; border-left: 3px solid #5B5CE6; }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-semibold text-sm shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+            <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+          </svg>
+        </div>
+        <span class="font-semibold text-[16px] tracking-tight text-[#0D1117]">Harbor</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobileRoleBtn" onclick="toggleRole()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E5B64] border border-[#CFE6E8]">
+          View: Coordinator
+        </button>
+        <button onclick="toggleDrawer()" class="p-2 rounded-lg border border-[#E6ECEF] text-[#475569]" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <div>
+        <!-- Brand -->
+        <div class="px-6 mb-7 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+              <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-[17px] leading-tight tracking-tight text-[#0D1117]">Harbor</div>
+            <div class="text-xs text-[#64748B]">Metro Mutual Aid</div>
+          </div>
+        </div>
+
+        <!-- Menu Group -->
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">Menu</div>
+        <nav class="space-y-1 mb-7">
+          <a href="page-1-dashboard.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Dashboard
+            </span>
+          </a>
+
+          <a href="page-2-schedule.html" class="relative nav-active-rail flex items-center justify-between px-6 py-2.5 text-sm font-semibold text-[#0E5B64] bg-[#F4FAFA]">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Schedule
+            </span>
+            <span id="sidebarQuickAdd" class="w-6 h-6 rounded-full bg-[#0D1117] text-white flex items-center justify-center text-xs font-semibold" title="Create shift">+</span>
+          </a>
+
+          <a href="page-3-programs.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+              Programs
+            </span>
+          </a>
+
+          <a href="page-5-alerts.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              Alerts
+            </span>
+            <span id="navAlertBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <!-- General Group -->
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">General</div>
+        <nav class="space-y-1">
+          <a id="navVolunteers" href="page-6-volunteers.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Volunteers
+          </a>
+          <a href="page-7-login.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#D9534F] hover:bg-[#FDEEEE]/60 transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Signature Teal Card -->
+      <div class="px-5 mt-8">
+        <div class="brand-gradient rounded-2xl p-4 text-white shadow-sm">
+          <div id="focusCardTitle" class="text-sm font-semibold leading-snug">3 Shifts Understaffed</div>
+          <p id="focusCardSub" class="text-xs text-white/80 mt-1 leading-relaxed">5 volunteer spots open in the next 72 hours.</p>
+          <a href="page-5-alerts.html" class="mt-3.5 block w-full text-center py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors">
+            Review Alerts
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="hidden lg:flex items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+        <!-- Global Search (wired to table filter) -->
+        <div class="relative w-[360px] max-w-full">
+          <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="topSearch" oninput="syncSearch(this.value)" type="text" placeholder="Search program name or location..." class="w-full pl-10 pr-14 py-2 rounded-full bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 focus:bg-white focus:outline-none text-xs text-[#111827] placeholder-[#94A3B8]" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#64748B]">⌘F</span>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="btnCoord" onclick="setRole('coordinator')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all">
+              Coordinator
+            </button>
+            <button id="btnVol" onclick="setRole('volunteer')" class="px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+              Volunteer
+            </button>
+          </div>
+
+          <button class="w-9 h-9 rounded-full bg-[#F4F7F8] hover:bg-[#EAEFF2] flex items-center justify-center text-[#475569] relative" title="Understaffed alerts">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="w-2 h-2 rounded-full bg-[#D9534F] absolute top-2 right-2"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-[#E6ECEF]">
+            <div id="userAvatar" class="w-9 h-9 rounded-full bg-[#0E5B64] text-white flex items-center justify-center text-xs font-semibold">ML</div>
+            <div class="leading-tight">
+              <div id="userName" class="text-xs font-semibold text-[#111827]">Maya Lin</div>
+              <div id="userRoleLabel" class="text-xs text-[#64748B]">Lead Coordinator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <!-- Page Title Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#0E5B64]">Schedule</h1>
+            <p id="matchSummary" class="text-xs text-[#64748B] mt-1 tabular-nums">Showing 1–12 of 12 shifts &bull; Server-side search &amp; filtering</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- View Mode Switcher (Week Grid vs List) -->
+            <div class="flex items-center bg-white p-1 rounded-full border border-[#DCE4E8]">
+              <button id="viewGridBtn" onclick="setView('grid')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all">
+                Week Grid
+              </button>
+              <button id="viewListBtn" onclick="setView('list')" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+                List &amp; Paginate
+              </button>
+            </div>
+
+            <!-- Date Range Pill (from Reference) -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#DCE4E8] text-xs font-medium text-[#111827]">
+              <svg class="w-4 h-4 text-[#0E5B64]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <span>Nov 30 – Dec 6, 2026</span>
+            </div>
+
+            <!-- Reset Filters Icon Button -->
+            <button onclick="resetFilters()" class="w-10 h-10 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#F8FAFB] text-[#475569] flex items-center justify-center" title="Reset filters">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
+              </svg>
+            </button>
+
+            <!-- Primary Obsidian + Button (Coordinator Only) -->
+            <button id="primaryPlusBtn" onclick="showBanner('info', 'Coordinator action: opens the Create Shift or Recurring Schedule modal.')" class="w-10 h-10 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white flex items-center justify-center shadow-sm transition-colors" title="Create shift">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Goal 4 Live Server Feedback Banner (Overlap / Closed / Success) -->
+        <div id="feedbackBanner" class="hidden rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border">
+          <div class="flex items-center gap-2.5">
+            <span id="feedbackDot" class="w-2 h-2 rounded-full shrink-0"></span>
+            <span id="feedbackText" class="font-medium"></span>
+          </div>
+          <button onclick="hideBanner()" class="text-xs font-semibold underline shrink-0">Dismiss</button>
+        </div>
+
+        <!-- Goal 6 Server-Side Search & Filter Bar -->
+        <section class="bg-white rounded-2xl border border-[#E6ECEF] p-3.5 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <svg class="w-4 h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="filterQuery" oninput="applyFilters()" type="text" placeholder="Filter by program name or location..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 focus:bg-white focus:outline-none text-xs text-[#111827]" />
+          </div>
+
+          <select id="filterProgram" onchange="applyFilters()" class="px-3 py-2 rounded-xl bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 text-xs text-[#111827] font-medium">
+            <option value="all">All Programs</option>
+          </select>
+
+          <select id="filterState" onchange="applyFilters()" class="px-3 py-2 rounded-xl bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 text-xs text-[#111827] font-medium">
+            <option value="all">All Fill States</option>
+            <option value="open">Open</option>
+            <option value="partial">Partially Filled</option>
+            <option value="filled">Filled</option>
+            <option value="closed">Closed</option>
+          </select>
+
+          <select id="filterDay" onchange="applyFilters()" class="px-3 py-2 rounded-xl bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 text-xs text-[#111827] font-medium">
+            <option value="all">Any Date (This Week)</option>
+            <option value="Mon">Mon Nov 30</option>
+            <option value="Tue">Tue Dec 1</option>
+            <option value="Wed">Wed Dec 2</option>
+            <option value="Thu">Thu Dec 3</option>
+            <option value="Fri">Fri Dec 4</option>
+            <option value="Sat">Sat Dec 5</option>
+            <option value="Sun">Sun Dec 6</option>
+          </select>
+
+          <select id="sortBy" onchange="applyFilters()" class="px-3 py-2 rounded-xl bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 text-xs text-[#111827] font-medium">
+            <option value="date">Sort: Date</option>
+            <option value="start_time">Sort: Start Time</option>
+            <option value="fill_state">Sort: Fill State</option>
+          </select>
+        </section>
+
+        <!-- VIEW A: Weekly Schedule Matrix (Inspired directly by Dribbble Reference) -->
+        <section id="gridView" class="bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+          <div class="overflow-x-auto">
+            <div class="min-w-[980px]">
+              <!-- Grid Header -->
+              <div class="grid grid-cols-[230px_repeat(7,minmax(0,1fr))] border-b border-[#E6ECEF] bg-[#FAFCFC] text-xs font-semibold text-[#334155]">
+                <div class="px-5 py-3.5 border-r border-[#F1F5F9]">Program &amp; Weekly Need</div>
+                <div class="py-3.5 text-center border-r border-[#F1F5F9]">Mon <span class="font-normal text-[#94A3B8]">30</span></div>
+                <div class="py-3.5 text-center border-r border-[#F1F5F9] bg-[#EDF7F7]/40 text-[#0E5B64]">Tue <span class="font-normal">1</span></div>
+                <div class="py-3.5 text-center border-r border-[#F1F5F9]">Wed <span class="font-normal text-[#94A3B8]">2</span></div>
+                <div class="py-3.5 text-center border-r border-[#F1F5F9]">Thu <span class="font-normal text-[#94A3B8]">3</span></div>
+                <div class="py-3.5 text-center border-r border-[#F1F5F9]">Fri <span class="font-normal text-[#94A3B8]">4</span></div>
+                <div class="py-3.5 text-center border-r border-[#F1F5F9]">Sat <span class="font-normal text-[#94A3B8]">5</span></div>
+                <div class="py-3.5 text-center">Sun <span class="font-normal text-[#94A3B8]">6</span></div>
+              </div>
+
+              <!-- Grid Rows -->
+              <div id="scheduleGridBody" class="divide-y divide-[#F1F5F9]">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Legend Footer -->
+          <div class="px-5 py-3 bg-[#FAFCFC] border-t border-[#E6ECEF] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#D9534F]"></span> Open (0 signups)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#D99B26]"></span> Partially Filled</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0E6B74]"></span> Filled</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#5B5CE6]"></span> Closed (Locked)</span>
+            </div>
+            <span>Click any shift tile to test live signup / overlap rules</span>
+          </div>
+        </section>
+
+        <!-- VIEW B: Paginated Directory Table (Goal 6 Server-Side Pagination) -->
+        <section id="listView" class="hidden bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="border-b border-[#E6ECEF] bg-[#FAFCFC] text-xs font-semibold text-[#475569]">
+                  <th class="py-3.5 px-5">Shift &amp; Location</th>
+                  <th class="py-3.5 px-4">Program</th>
+                  <th class="py-3.5 px-4">Date &amp; Time</th>
+                  <th class="py-3.5 px-4">Fill State</th>
+                  <th class="py-3.5 px-4 text-right">Headcount</th>
+                  <th class="py-3.5 px-5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="listTableBody" class="divide-y divide-[#F1F5F9] text-xs">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Server Pagination Bar -->
+          <div class="px-5 py-3.5 border-t border-[#E6ECEF] bg-[#FAFCFC] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">
+            <span id="paginationInfo" class="tabular-nums">Showing 1–6 of 12 matches</span>
+            <div class="flex items-center gap-1.5" id="paginationControls">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="absolute inset-0 bg-black/30" onclick="toggleDrawer()"></div>
+    <div class="relative w-[260px] h-full bg-white p-5 flex flex-col justify-between shadow-xl">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-semibold text-base text-[#0D1117]">Harbor</span>
+          <button onclick="toggleDrawer()" class="text-xs text-[#64748B] px-2 py-1">Close</button>
+        </div>
+        <nav class="space-y-2 text-sm">
+          <a href="page-1-dashboard.html" class="block px-3 py-2 rounded-lg text-[#475569]">Dashboard</a>
+          <a href="page-2-schedule.html" class="block px-3 py-2 rounded-lg bg-[#EDF7F7] text-[#0E5B64] font-semibold">Schedule</a>
+          <a href="page-3-programs.html" class="block px-3 py-2 rounded-lg text-[#475569]">Programs</a>
+          <a href="page-5-alerts.html" class="block px-3 py-2 rounded-lg text-[#475569]">Alerts (3)</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROGRAMS = [
+      { id: "pantry", name: "Community Food Pantry", initials: "FP", color: "#0E6B74", bg: "#EDF7F7", member: true },
+      { id: "trail", name: "Weekend Trail Cleanup", initials: "TC", color: "#B45309", bg: "#FDF6E9", member: true },
+      { id: "tutor", name: "Youth Tutoring Drive", initials: "YT", color: "#4338CA", bg: "#EFEFFE", member: false },
+      { id: "meals", name: "Senior Meal Delivery", initials: "SM", color: "#0F766E", bg: "#ECFDF5", member: false }
+    ];
+
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DAY_DATES = { Mon: "Mon Nov 30", Tue: "Tue Dec 1", Wed: "Wed Dec 2", Thu: "Thu Dec 3", Fri: "Fri Dec 4", Sat: "Sat Dec 5", Sun: "Sun Dec 6" };
+
+    // Seeded shifts matching Goal 4 lifecycle
+    let SHIFTS = [
+      { id: 1, programId: "pantry", title: "Intake & Sorting", location: "Oak St Warehouse", day: "Mon", time: "8:00a – 11:00a", startHour: 8, signups: 4, req: 4, closed: true, mine: true },
+      { id: 2, programId: "pantry", title: "Morning Pantry Packing", location: "Oak St Warehouse", day: "Wed", time: "8:00a – 11:00a", startHour: 8, signups: 0, req: 4, closed: false, mine: false },
+      { id: 3, programId: "pantry", title: "Afternoon Distribution", location: "Oak St Warehouse", day: "Fri", time: "1:00p – 4:00p", startHour: 13, signups: 3, req: 3, closed: false, mine: false },
+      { id: 4, programId: "pantry", title: "Weekend Bulk Unload", location: "Oak St Warehouse", day: "Sat", time: "9:00a – 12:00p", startHour: 9, signups: 2, req: 5, closed: false, mine: true },
+
+      { id: 5, programId: "trail", title: "Tool Prep & Staging", location: "Cedar Ridge Park", day: "Tue", time: "9:00a – 11:30a", startHour: 9, signups: 2, req: 2, closed: false, mine: true },
+      { id: 6, programId: "trail", title: "South Trail Clearing", location: "Cedar Ridge Park", day: "Thu", time: "9:00a – 1:00p", startHour: 9, signups: 2, req: 5, closed: false, mine: false },
+      { id: 7, programId: "trail", title: "Creek Bank Restoration", location: "Cedar Ridge Park", day: "Sat", time: "10:00a – 1:00p", startHour: 10, signups: 1, req: 4, closed: false, mine: false, overlapsId: 4 },
+      { id: 8, programId: "trail", title: "Park Wrap-up Crew", location: "Cedar Ridge Park", day: "Sun", time: "2:00p – 5:00p", startHour: 14, signups: 0, req: 3, closed: false, mine: false },
+
+      { id: 9, programId: "tutor", title: "Math Homework Lab", location: "Central Library", day: "Mon", time: "3:30p – 5:30p", startHour: 15.5, signups: 3, req: 3, closed: true, mine: false },
+      { id: 10, programId: "tutor", title: "Reading Buddies", location: "Central Library", day: "Thu", time: "4:00p – 6:00p", startHour: 16, signups: 1, req: 3, closed: false, mine: false },
+
+      { id: 11, programId: "meals", title: "Hot Meal Prep", location: "Northside Hub", day: "Wed", time: "10:00a – 1:00p", startHour: 10, signups: 2, req: 3, closed: false, mine: false },
+      { id: 12, programId: "meals", title: "Route B Delivery", location: "Northside Hub", day: "Fri", time: "11:30a – 2:00p", startHour: 11.5, signups: 0, req: 2, closed: false, mine: false }
+    ];
+
+    let currentRole = "coordinator";
+    let currentView = "grid";
+    let currentPage = 1;
+    const pageSize = 6;
+
+    function getState(s) {
+      if (s.closed) return "closed";
+      if (s.signups === 0) return "open";
+      if (s.signups < s.req) return "partial";
+      return "filled";
+    }
+
+    function stateMeta(st) {
+      return {
+        open: { label: "Open", tile: "tile-open", text: "text-[#B91C1C]", pill: "bg-[#FDEEEE] text-[#B91C1C]", rank: 1 },
+        partial: { label: "Partially Filled", tile: "tile-partial", text: "text-[#A16207]", pill: "bg-[#FDF6E9] text-[#A16207]", rank: 2 },
+        filled: { label: "Filled", tile: "tile-filled", text: "text-[#0E6B74]", pill: "bg-[#EDF7F7] text-[#0E6B74]", rank: 3 },
+        closed: { label: "Closed", tile: "tile-closed", text: "text-[#4338CA]", pill: "bg-[#EFEFFE] text-[#4338CA]", rank: 4 }
+      }[st];
+    }
+
+    function toggleDrawer() {
+      document.getElementById("mobileDrawer").classList.toggle("hidden");
+    }
+    function toggleRole() {
+      setRole(currentRole === "coordinator" ? "volunteer" : "coordinator");
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      const isCoord = role === "coordinator";
+      document.getElementById("btnCoord").className = isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("btnVol").className = !isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("mobileRoleBtn").textContent = "View: " + (isCoord ? "Coordinator" : "Volunteer");
+
+      document.getElementById("primaryPlusBtn").style.display = isCoord ? "flex" : "none";
+      document.getElementById("sidebarQuickAdd").style.display = isCoord ? "flex" : "none";
+      document.getElementById("navVolunteers").style.display = isCoord ? "flex" : "none";
+
+      document.getElementById("userAvatar").textContent = isCoord ? "ML" : "JR";
+      document.getElementById("userName").textContent = isCoord ? "Maya Lin" : "Jordan Reed";
+      document.getElementById("userRoleLabel").textContent = isCoord ? "Lead Coordinator" : "Volunteer (2 programs)";
+      document.getElementById("navAlertBadge").textContent = isCoord ? "3" : "2";
+      document.getElementById("focusCardTitle").textContent = isCoord ? "3 Shifts Understaffed" : "2 Member Shifts Need Help";
+
+      populateProgramFilter();
+      currentPage = 1;
+      hideBanner();
+      render();
+    }
+
+    function populateProgramFilter() {
+      const sel = document.getElementById("filterProgram");
+      const visiblePrograms = currentRole === "coordinator" ? PROGRAMS : PROGRAMS.filter(p => p.member);
+      sel.innerHTML = `<option value="all">All Visible Programs (${visiblePrograms.length})</option>` +
+        visiblePrograms.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+    }
+
+    function setView(v) {
+      currentView = v;
+      document.getElementById("viewGridBtn").className = v === "grid"
+        ? "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all"
+        : "px-3.5 py-1.5 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("viewListBtn").className = v === "list"
+        ? "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all"
+        : "px-3.5 py-1.5 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("gridView").classList.toggle("hidden", v !== "grid");
+      document.getElementById("listView").classList.toggle("hidden", v !== "list");
+      render();
+    }
+
+    function syncSearch(val) {
+      document.getElementById("filterQuery").value = val;
+      currentPage = 1;
+      render();
+    }
+
+    function applyFilters() {
+      currentPage = 1;
+      render();
+    }
+
+    function resetFilters() {
+      document.getElementById("filterQuery").value = "";
+      document.getElementById("topSearch").value = "";
+      document.getElementById("filterProgram").value = "all";
+      document.getElementById("filterState").value = "all";
+      document.getElementById("filterDay").value = "all";
+      document.getElementById("sortBy").value = "date";
+      currentPage = 1;
+      render();
+    }
+
+    function showBanner(type, msg) {
+      const el = document.getElementById("feedbackBanner");
+      const dot = document.getElementById("feedbackDot");
+      const txt = document.getElementById("feedbackText");
+      el.classList.remove("hidden");
+      if (type === "error") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#FDEEEE] border-[#F5C2C0] text-[#991B1B]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#D9534F]";
+      } else if (type === "success") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#EDF7F7] border-[#BBE0E3] text-[#0E5B64]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E6B74]";
+      } else {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-white border-[#DCE4E8] text-[#111827]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E5B64]";
+      }
+      txt.textContent = msg;
+    }
+
+    function hideBanner() {
+      document.getElementById("feedbackBanner").classList.add("hidden");
+    }
+
+    function handleShiftAction(shiftId) {
+      const s = SHIFTS.find(x => x.id === shiftId);
+      if (!s) return;
+      const st = getState(s);
+
+      if (st === "closed") {
+        showBanner("error", `Rejected (409): "${s.title}" is Closed after its scheduled end time — signups and cancellations are locked.`);
+        return;
+      }
+
+      if (s.mine) {
+        s.mine = false;
+        s.signups = Math.max(0, s.signups - 1);
+        const nextSt = stateMeta(getState(s)).label;
+        showBanner("success", `Cancelled signup for "${s.title}". Fill state re-derived to ${nextSt} (${s.signups}/${s.req}). Logged to shift_events.`);
+        render();
+        return;
+      }
+
+      if (st === "filled") {
+        showBanner("error", `Rejected (409): "${s.title}" is already Filled (${s.signups}/${s.req}).`);
+        return;
+      }
+
+      // Check overlap rule (Goal 4)
+      if (s.overlapsId) {
+        const conflict = SHIFTS.find(x => x.id === s.overlapsId);
+        if (conflict && conflict.mine) {
+          showBanner("error", `Rejected (409 Conflict): "${s.title}" (${s.day} ${s.time}) overlaps your existing signup "${conflict.title}" (${conflict.day} ${conflict.time}).`);
+          return;
+        }
+      }
+
+      s.mine = true;
+      s.signups += 1;
+      const nextSt = stateMeta(getState(s)).label;
+      showBanner("success", `Signed up for "${s.title}". Fill state derived to ${nextSt} (${s.signups}/${s.req}).`);
+      render();
+    }
+
+    function getFilteredShifts() {
+      const q = document.getElementById("filterQuery").value.trim().toLowerCase();
+      const progId = document.getElementById("filterProgram").value;
+      const stFilter = document.getElementById("filterState").value;
+      const dayFilter = document.getElementById("filterDay").value;
+      const sortBy = document.getElementById("sortBy").value;
+
+      const visibleProgIds = new Set((currentRole === "coordinator" ? PROGRAMS : PROGRAMS.filter(p => p.member)).map(p => p.id));
+
+      let list = SHIFTS.filter(s => {
+        if (!visibleProgIds.has(s.programId)) return false;
+        const prog = PROGRAMS.find(p => p.id === s.programId);
+        if (q && !prog.name.toLowerCase().includes(q) && !s.location.toLowerCase().includes(q) && !s.title.toLowerCase().includes(q)) return false;
+        if (progId !== "all" && s.programId !== progId) return false;
+        if (stFilter !== "all" && getState(s) !== stFilter) return false;
+        if (dayFilter !== "all" && s.day !== dayFilter) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "start_time") return a.startHour - b.startHour || DAYS.indexOf(a.day) - DAYS.indexOf(b.day);
+        if (sortBy === "fill_state") return stateMeta(getState(a)).rank - stateMeta(getState(b)).rank || DAYS.indexOf(a.day) - DAYS.indexOf(b.day);
+        return DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || a.startHour - b.startHour;
+      });
+
+      return list;
+    }
+
+    function render() {
+      const filtered = getFilteredShifts();
+      const visiblePrograms = currentRole === "coordinator" ? PROGRAMS : PROGRAMS.filter(p => p.member);
+      const progFilter = document.getElementById("filterProgram").value;
+      const rowsPrograms = progFilter === "all" ? visiblePrograms : visiblePrograms.filter(p => p.id === progFilter);
+
+      document.getElementById("matchSummary").textContent =
+        `${filtered.length} matching shift${filtered.length === 1 ? "" : "s"} across ${rowsPrograms.length} visible program${rowsPrograms.length === 1 ? "" : "s"} • Server-filtered & sorted`;
+
+      // Render Weekly Grid (Dribbble reference layout)
+      const gridBody = document.getElementById("scheduleGridBody");
+      gridBody.innerHTML = rowsPrograms.map(prog => {
+        const progShifts = filtered.filter(s => s.programId === prog.id);
+        const totalOpenSpots = progShifts.reduce((acc, s) => acc + Math.max(0, s.req - s.signups), 0);
+
+        const cells = DAYS.map(day => {
+          const dayShifts = progShifts.filter(s => s.day === day);
+          if (dayShifts.length === 0) {
+            return `<div class="p-2 border-r last:border-r-0 border-[#F1F5F9] min-h-[104px] bg-white"></div>`;
+          }
+          return `<div class="p-2 border-r last:border-r-0 border-[#F1F5F9] min-h-[104px] space-y-2 bg-white">
+            ${dayShifts.map(s => {
+              const st = getState(s);
+              const meta = stateMeta(st);
+              return `
+                <button onclick="handleShiftAction(${s.id})" class="w-full text-left ${meta.tile} rounded-lg p-2.5 hover:shadow-sm transition-all group">
+                  <div class="text-xs font-semibold text-[#111827] tabular-nums">${s.time}</div>
+                  <div class="text-xs font-medium ${meta.text} truncate mt-0.5">${s.title}</div>
+                  <div class="flex items-center justify-between gap-1 mt-1.5 text-xs text-[#475569] tabular-nums">
+                    <span>II ${s.signups}/${s.req} ${s.mine ? "• You" : ""}</span>
+                    <span class="opacity-0 group-hover:opacity-100 font-semibold ${meta.text}">${s.mine ? "Cancel" : (st === "open" || st === "partial" ? "Join" : "Locked")}</span>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>`;
+        }).join("");
+
+        return `
+          <div class="grid grid-cols-[230px_repeat(7,minmax(0,1fr))] items-stretch">
+            <div class="px-5 py-4 border-r border-[#F1F5F9] flex items-center gap-3 bg-white">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-semibold shrink-0" style="background:${prog.bg}; color:${prog.color}">
+                ${prog.initials}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#111827] truncate">${prog.name}</div>
+                <div class="text-xs text-[#64748B] mt-0.5 tabular-nums">${progShifts.length} shifts &bull; ${totalOpenSpots} spots open</div>
+              </div>
+            </div>
+            ${cells}
+          </div>
+        `;
+      }).join("");
+
+      // Render List View with Pagination
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const startIdx = (currentPage - 1) * pageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+      const listBody = document.getElementById("listTableBody");
+      if (pageItems.length === 0) {
+        listBody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-[#64748B]">No shifts match your current filters.</td></tr>`;
+      } else {
+        listBody.innerHTML = pageItems.map(s => {
+          const prog = PROGRAMS.find(p => p.id === s.programId);
+          const st = getState(s);
+          const meta = stateMeta(st);
+          const pct = Math.min(100, Math.round((s.signups / s.req) * 100));
+          let btnHtml = "";
+          if (st === "closed") {
+            btnHtml = `<button onclick="handleShiftAction(${s.id})" class="px-3 py-1.5 rounded-full bg-[#EFEFFE] text-[#4338CA] font-medium">Closed</button>`;
+          } else if (s.mine) {
+            btnHtml = `<button onclick="handleShiftAction(${s.id})" class="px-3 py-1.5 rounded-full border border-[#F5C2C0] bg-[#FDEEEE] text-[#B91C1C] font-medium hover:bg-[#fbdcdc]">Cancel Signup</button>`;
+          } else if (st === "filled") {
+            btnHtml = `<button onclick="handleShiftAction(${s.id})" class="px-3 py-1.5 rounded-full bg-[#F1F5F9] text-[#64748B] font-medium">Full</button>`;
+          } else {
+            btnHtml = `<button onclick="handleShiftAction(${s.id})" class="px-3 py-1.5 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white font-medium">Sign Up</button>`;
+          }
+          return `
+            <tr class="hover:bg-[#F8FAFB] transition-colors">
+              <td class="py-3.5 px-5">
+                <div class="font-semibold text-[#111827]">${s.title}</div>
+                <div class="text-xs text-[#64748B]">${s.location}</div>
+              </td>
+              <td class="py-3.5 px-4 text-[#334155]">${prog.name}</td>
+              <td class="py-3.5 px-4 tabular-nums">
+                <div class="font-medium text-[#111827]">${DAY_DATES[s.day]}</div>
+                <div class="text-xs text-[#64748B]">${s.time}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium ${meta.pill}">${meta.label}</span>
+              </td>
+              <td class="py-3.5 px-4 text-right">
+                <div class="inline-flex items-center gap-2 justify-end">
+                  <div class="w-16 h-1.5 rounded-full bg-[#EAEFF2] overflow-hidden">
+                    <div class="h-full rounded-full bg-[#0E5B64]" style="width:${pct}%"></div>
+                  </div>
+                  <span class="font-semibold text-[#111827] tabular-nums">${s.signups} / ${s.req}</span>
+                </div>
+              </td>
+              <td class="py-3.5 px-5 text-right">${btnHtml}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const endIdx = Math.min(filtered.length, startIdx + pageItems.length);
+      document.getElementById("paginationInfo").textContent =
+        filtered.length === 0 ? "0 matches" : `Showing ${startIdx + 1}–${endIdx} of ${filtered.length} matches`;
+
+      const pagCtrl = document.getElementById("paginationControls");
+      let pagHtml = "";
+      for (let p = 1; p <= totalPages; p++) {
+        pagHtml += `<button onclick="goPage(${p})" class="w-8 h-8 rounded-full text-xs font-medium ${p === currentPage ? "bg-[#0E5B64] text-white" : "bg-white border border-[#DCE4E8] text-[#475569] hover:bg-[#F4F7F8]"}">${p}</button>`;
+      }
+      pagCtrl.innerHTML = pagHtml;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      render();
+    }
+
+    setRole("coordinator");
+  </script>
+</body>
+</html>

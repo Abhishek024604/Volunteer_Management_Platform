@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Volunteers Directory (Page 6)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+    .nav-active-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #0E5B64;
+    }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <div>
+        <a href="index.html" class="px-6 mb-7 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18V8a7 7 0 0 1 14 0v10" /><path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-[17px] leading-tight tracking-tight text-[#0D1117]">Harbor</div>
+            <div class="text-xs text-[#64748B]">Metro Mutual Aid</div>
+          </div>
+        </a>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">Menu</div>
+        <nav class="space-y-1 mb-7">
+          <a href="page-1-dashboard.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Dashboard
+            </span>
+          </a>
+          <a href="page-2-schedule.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Schedule
+            </span>
+          </a>
+          <a href="page-3-programs.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+              Programs
+            </span>
+          </a>
+          <a href="page-5-alerts.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              Alerts
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">General</div>
+        <nav class="space-y-1">
+          <a href="page-6-volunteers.html" class="relative nav-active-rail flex items-center gap-3 px-6 py-2.5 text-sm font-semibold text-[#0E5B64] bg-[#F4FAFA]">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Volunteers
+          </a>
+          <a href="page-7-login.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#D9534F] hover:bg-[#FDEEEE]/60 transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-5 mt-8">
+        <div class="brand-gradient rounded-2xl p-4 text-white shadow-sm">
+          <div class="text-sm font-semibold">Coordinator Directory</div>
+          <p class="text-xs text-white/80 mt-1">Manage M:N program memberships &amp; hours across your organization.</p>
+          <a href="page-3-programs.html" class="mt-3.5 block w-full text-center py-2 rounded-full bg-[#0D1117] text-white text-xs font-medium">Manage Programs</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="flex items-center justify-between px-4 sm:px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+        <div class="relative w-[360px] max-w-full">
+          <input id="searchInput" oninput="render()" type="text" placeholder="Search volunteer name, email, or program..." class="w-full px-4 py-2 rounded-full bg-[#F4F7F8] text-xs text-[#111827] placeholder-[#94A3B8] focus:outline-none" />
+        </div>
+        <div class="flex items-center gap-2.5 pl-3">
+          <div class="w-9 h-9 rounded-full bg-[#0E5B64] text-white flex items-center justify-center text-xs font-semibold">ML</div>
+          <div class="leading-tight hidden sm:block">
+            <div class="text-xs font-semibold text-[#111827]">Maya Lin</div>
+            <div class="text-xs text-[#64748B]">Lead Coordinator</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1400px] w-full mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#0E5B64]">Volunteers</h1>
+            <p class="text-xs text-[#64748B] mt-1">Coordinator-only roster across all programs &bull; Many-to-many program membership</p>
+          </div>
+          <span class="px-3.5 py-2 rounded-full bg-white border border-[#DCE4E8] text-xs font-medium text-[#334155] tabular-nums">7 active volunteers</span>
+        </div>
+
+        <section class="bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="border-b border-[#E6ECEF] bg-[#FAFCFC] text-xs font-semibold text-[#475569]">
+                  <th class="py-3.5 px-5">Volunteer</th>
+                  <th class="py-3.5 px-4">Program Memberships</th>
+                  <th class="py-3.5 px-4 text-right tabular-nums">Upcoming Shifts</th>
+                  <th class="py-3.5 px-4 text-right tabular-nums">Total Hours</th>
+                  <th class="py-3.5 px-5 text-right">Quick Assign</th>
+                </tr>
+              </thead>
+              <tbody id="volBody" class="divide-y divide-[#F1F5F9] text-xs"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const VOLUNTEERS = [
+      { name: "Jordan Reed", initials: "JR", email: "jordan@harbor.org", programs: ["Community Food Pantry", "Weekend Trail Cleanup"], upcoming: 3, hours: 23.5 },
+      { name: "Priya Nair", initials: "PN", email: "priya@harbor.org", programs: ["Community Food Pantry"], upcoming: 1, hours: 30.0 },
+      { name: "Marcus Vance", initials: "MV", email: "marcus@harbor.org", programs: ["Community Food Pantry", "Senior Meal Delivery"], upcoming: 2, hours: 16.5 },
+      { name: "Hannah Kim", initials: "HK", email: "hannah@harbor.org", programs: ["Youth Tutoring Drive"], upcoming: 1, hours: 14.0 },
+      { name: "Liam Grant", initials: "LG", email: "liam@harbor.org", programs: ["Weekend Trail Cleanup"], upcoming: 1, hours: 11.0 },
+      { name: "Tessa Cho", initials: "TC", email: "tessa@harbor.org", programs: ["Community Food Pantry"], upcoming: 0, hours: 6.0 },
+      { name: "Devon Brooks", initials: "DB", email: "devon@harbor.org", programs: ["Community Food Pantry"], upcoming: 0, hours: 0.0 }
+    ];
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = VOLUNTEERS.filter(v =>
+        !q || v.name.toLowerCase().includes(q) || v.email.toLowerCase().includes(q) || v.programs.some(p => p.toLowerCase().includes(q))
+      );
+      document.getElementById("volBody").innerHTML = rows.map(v => `
+        <tr class="hover:bg-[#F8FAFB]">
+          <td class="py-3.5 px-5">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#EDF7F7] text-[#0E5B64] flex items-center justify-center font-semibold shrink-0">${v.initials}</div>
+              <div>
+                <div class="font-semibold text-[#111827]">${v.name}</div>
+                <div class="text-xs text-[#64748B]">${v.email}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="flex flex-wrap gap-1.5">
+              ${v.programs.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-[#F4F7F8] border border-[#E6ECEF] text-[#334155]">${p}</span>`).join("")}
+            </div>
+          </td>
+          <td class="py-3.5 px-4 text-right font-medium text-[#111827] tabular-nums">${v.upcoming}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-[#0E5B64] tabular-nums">${v.hours.toFixed(1)} hrs</td>
+          <td class="py-3.5 px-5 text-right">
+            <a href="page-3-programs.html" class="px-3 py-1.5 rounded-full border border-[#DCE4E8] hover:bg-[#F4F7F8] font-medium text-[#334155]">Manage</a>
+          </td>
+        </tr>
+      `).join("");
+    }
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Brand Template &amp; UI Design System</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+  </style>
+</head>
+<body class="m-0 p-6 sm:p-10 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="max-w-[1160px] mx-auto space-y-8">
+    <!-- Header -->
+    <header class="bg-white rounded-3xl border border-[#E6ECEF] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl brand-gradient flex items-center justify-center text-white shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18V8a7 7 0 0 1 14 0v10" /><path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight text-[#0E5B64]">Harbor Design System</h1>
+          <p class="text-xs text-[#64748B] mt-1">Complete 7-screen interactive prototype for Volunteer Scheduling &bull; Built from your Schedule reference</p>
+        </div>
+      </div>
+      <a href="page-1-dashboard.html" class="px-5 py-2.5 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium">
+        Launch Prototype &rarr;
+      </a>
+    </header>
+
+    <!-- Brand Tokens -->
+    <section class="bg-white rounded-2xl border border-[#E6ECEF] p-6 space-y-4">
+      <h2 class="text-sm font-semibold text-[#0D1117]">Brand Tokens</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#0E5B64] mb-2"></div>
+          <div class="font-semibold">Deep Sea Teal</div>
+          <div class="text-[#64748B] font-mono">#0E5B64</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#0D1117] mb-2"></div>
+          <div class="font-semibold">Obsidian CTA</div>
+          <div class="text-[#64748B] font-mono">#0D1117</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#F4F7F8] border border-[#E6ECEF] mb-2"></div>
+          <div class="font-semibold">Mist Canvas</div>
+          <div class="text-[#64748B] font-mono">#F4F7F8</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#FDEEEE] border-l-4 border-[#D9534F] mb-2"></div>
+          <div class="font-semibold">Open</div>
+          <div class="text-[#64748B] font-mono">#D9534F</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#FDF6E9] border-l-4 border-[#D99B26] mb-2"></div>
+          <div class="font-semibold">Partial</div>
+          <div class="text-[#64748B] font-mono">#D99B26</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#EDF7F7] border-l-4 border-[#0E6B74] mb-2"></div>
+          <div class="font-semibold">Filled</div>
+          <div class="text-[#64748B] font-mono">#0E6B74</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[#E6ECEF]">
+          <div class="w-full h-10 rounded-lg bg-[#EFEFFE] border-l-4 border-[#5B5CE6] mb-2"></div>
+          <div class="font-semibold">Closed</div>
+          <div class="text-[#64748B] font-mono">#5B5CE6</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 7 Screens -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="page-1-dashboard.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] text-xs font-semibold">Page 1 &bull; Goal 8</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Operations Dashboard</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">4 weekly KPIs, derived fill-state breakdown, zero-filled 8-week signup chart, program table, and urgent alerts.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-1-dashboard.html &rarr;</div>
+      </a>
+
+      <a href="page-2-schedule.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] text-xs font-semibold">Page 2 &bull; Goals 4 &amp; 6</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Schedule &amp; Shifts Directory</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">Reference-inspired weekly matrix + paginated list view with server-side search, filters, sorting, and overlap conflict demo.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-2-schedule.html &rarr;</div>
+      </a>
+
+      <a href="page-3-programs.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] text-xs font-semibold">Page 3 &bull; Goals 2, 3, 5, 7</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Programs &amp; Recurring Schedule</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">Active/archived program cards, program detail tabs, membership guardrails, roster CSV preview, and recurring schedule builder.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-3-programs.html &rarr;</div>
+      </a>
+
+      <a href="page-4-shift-detail.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] text-xs font-semibold">Page 4 &bull; Goals 3, 4, 9</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Shift Detail &amp; Timeline</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">Roster management, close-after-ends_at simulator, headcount invariant checks, and append-only audit timeline.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-4-shift-detail.html &rarr;</div>
+      </a>
+
+      <a href="page-5-alerts.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FDEEEE] text-[#B91C1C] text-xs font-semibold">Page 5 &bull; Goal 10</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Understaffed Alerts</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">72-hour understaffed shifts queue, coordinator dismissal, and interactive Filled &rarr; Partial alert resurrection demo.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-5-alerts.html &rarr;</div>
+      </a>
+
+      <a href="page-6-volunteers.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EFEFFE] text-[#4338CA] text-xs font-semibold">Page 6 &bull; Goals 1 &amp; 5</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Volunteers Directory</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">Cross-program volunteer overview showing M:N program memberships, upcoming commitments, and cumulative hours.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-6-volunteers.html &rarr;</div>
+      </a>
+
+      <a href="page-7-login.html" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/50 transition-all flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FDF6E9] text-[#A16207] text-xs font-semibold">Page 7 &bull; Goal 1</span>
+          <h3 class="text-base font-semibold text-[#0D1117] mt-3">Sign In &amp; Demo Accounts</h3>
+          <p class="text-xs text-[#64748B] mt-1.5 leading-relaxed">Editorial split-panel authentication screen with one-click demo credential fillers for Coordinator and Volunteer roles.</p>
+        </div>
+        <div class="mt-4 text-xs font-semibold text-[#0E5B64]">Open page-7-login.html &rarr;</div>
+      </a>
+    </section>
+  </div>
+</body>
+</html>

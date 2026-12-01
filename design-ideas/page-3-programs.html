@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Programs &amp; Recurring Schedule UI Design (Page 3)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+    .nav-active-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #0E5B64;
+    }
+    .tile-open { background-color: #FDEEEE; border-left: 3px solid #D9534F; }
+    .tile-partial { background-color: #FDF6E9; border-left: 3px solid #D99B26; }
+    .tile-filled { background-color: #EDF7F7; border-left: 3px solid #0E6B74; }
+    .tile-closed { background-color: #EFEFFE; border-left: 3px solid #5B5CE6; }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-semibold text-sm shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+            <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+          </svg>
+        </div>
+        <span class="font-semibold text-[16px] tracking-tight text-[#0D1117]">Harbor</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobileRoleBtn" onclick="toggleRole()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E5B64] border border-[#CFE6E8]">
+          View: Coordinator
+        </button>
+        <button onclick="toggleDrawer()" class="p-2 rounded-lg border border-[#E6ECEF] text-[#475569]" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <div>
+        <div class="px-6 mb-7 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+              <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-[17px] leading-tight tracking-tight text-[#0D1117]">Harbor</div>
+            <div class="text-xs text-[#64748B]">Metro Mutual Aid</div>
+          </div>
+        </div>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">Menu</div>
+        <nav class="space-y-1 mb-7">
+          <a href="page-1-dashboard.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Dashboard
+            </span>
+          </a>
+
+          <a href="page-2-schedule.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Schedule
+            </span>
+          </a>
+
+          <a href="page-3-programs.html" class="relative nav-active-rail flex items-center justify-between px-6 py-2.5 text-sm font-semibold text-[#0E5B64] bg-[#F4FAFA]">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              </svg>
+              Programs
+            </span>
+            <span id="sidebarQuickAdd" onclick="openRecurringModal()" class="w-6 h-6 rounded-full bg-[#0D1117] text-white flex items-center justify-center text-xs font-semibold cursor-pointer" title="New program">+</span>
+          </a>
+
+          <a href="page-5-alerts.html" class="flex items-center justify-between px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              Alerts
+            </span>
+            <span id="navAlertBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">General</div>
+        <nav class="space-y-1">
+          <a id="navVolunteers" href="page-6-volunteers.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Volunteers
+          </a>
+          <a href="page-7-login.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#D9534F] hover:bg-[#FDEEEE]/60 transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-5 mt-8">
+        <div class="brand-gradient rounded-2xl p-4 text-white shadow-sm">
+          <div id="focusCardTitle" class="text-sm font-semibold leading-snug">3 Shifts Understaffed</div>
+          <p id="focusCardSub" class="text-xs text-white/80 mt-1 leading-relaxed">5 volunteer spots open in the next 72 hours.</p>
+          <a href="page-5-alerts.html" class="mt-3.5 block w-full text-center py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors">
+            Review Alerts
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="hidden lg:flex items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+        <div class="relative w-[360px] max-w-full">
+          <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" placeholder="Search programs or members..." class="w-full pl-10 pr-14 py-2 rounded-full bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 focus:bg-white focus:outline-none text-xs text-[#111827] placeholder-[#94A3B8]" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#64748B]">⌘F</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="btnCoord" onclick="setRole('coordinator')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all">
+              Coordinator
+            </button>
+            <button id="btnVol" onclick="setRole('volunteer')" class="px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+              Volunteer
+            </button>
+          </div>
+
+          <button class="w-9 h-9 rounded-full bg-[#F4F7F8] hover:bg-[#EAEFF2] flex items-center justify-center text-[#475569] relative" title="Understaffed alerts">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="w-2 h-2 rounded-full bg-[#D9534F] absolute top-2 right-2"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-[#E6ECEF]">
+            <div id="userAvatar" class="w-9 h-9 rounded-full bg-[#0E5B64] text-white flex items-center justify-center text-xs font-semibold">ML</div>
+            <div class="leading-tight">
+              <div id="userName" class="text-xs font-semibold text-[#111827]">Maya Lin</div>
+              <div id="userRoleLabel" class="text-xs text-[#64748B]">Lead Coordinator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1400px] w-full mx-auto space-y-5">
+        <!-- Interactive Mockup Switcher: Programs List vs Program Detail -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-[#E6ECEF] px-4 py-2.5">
+          <div class="flex items-center gap-2 text-xs text-[#64748B]">
+            <span class="font-semibold text-[#0E5B64]">Screen Preview:</span>
+            <span>Switch between the Programs Directory and a Program Detail workspace</span>
+          </div>
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="screenListBtn" onclick="setScreen('list')" class="px-3.5 py-1 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all">
+              Programs Directory
+            </button>
+            <button id="screenDetailBtn" onclick="setScreen('detail')" class="px-3.5 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+              Program Detail
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedbackBanner" class="hidden rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border">
+          <div class="flex items-center gap-2.5">
+            <span id="feedbackDot" class="w-2 h-2 rounded-full shrink-0"></span>
+            <span id="feedbackText" class="font-medium"></span>
+          </div>
+          <button onclick="hideBanner()" class="text-xs font-semibold underline shrink-0">Dismiss</button>
+        </div>
+
+        <!-- =========================================================
+             SUB-VIEW A: PROGRAMS DIRECTORY (/programs)
+             ========================================================= -->
+        <section id="programsListScreen" class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#0E5B64]">Programs</h1>
+              <p id="progListSub" class="text-xs text-[#64748B] mt-1">Ongoing volunteer initiatives, membership rosters, and recurring shift templates</p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <!-- Active / Archived Filter (Coordinator only) -->
+              <div id="archiveToggleWrap" class="flex items-center bg-white p-1 rounded-full border border-[#DCE4E8]">
+                <button id="tabActiveProgs" onclick="setArchiveFilter(false)" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all">
+                  Active (4)
+                </button>
+                <button id="tabArchivedProgs" onclick="setArchiveFilter(true)" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all">
+                  Archived (1)
+                </button>
+              </div>
+
+              <button id="newProgBtn" onclick="showBanner('info', 'Coordinator action: opens the Create Program drawer (name + description).')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium shadow-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+                </svg>
+                New Program
+              </button>
+            </div>
+          </div>
+
+          <div id="programsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SUB-VIEW B: PROGRAM DETAIL (/programs/:id)
+             ========================================================= -->
+        <section id="programDetailScreen" class="hidden space-y-5">
+          <!-- Header Card -->
+          <div class="bg-white rounded-2xl border border-[#E6ECEF] p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <button onclick="setScreen('list')" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#0E5B64] hover:underline mb-2">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/>
+                  </svg>
+                  Back to Programs
+                </button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h1 id="detailTitle" class="text-2xl font-semibold tracking-tight text-[#0D1117]">Community Food Pantry</h1>
+                  <span id="detailStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E6B74]">Active</span>
+                </div>
+                <p id="detailDesc" class="text-xs text-[#64748B] mt-1.5 max-w-2xl leading-relaxed">
+                  Weekly sorting, dry-goods packing, and neighborhood distribution out of Oak St Warehouse.
+                </p>
+              </div>
+
+              <!-- Coordinator Actions -->
+              <div id="detailCoordActions" class="flex flex-wrap items-center gap-2">
+                <button onclick="openCsvModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#F8FAFB] text-xs font-medium text-[#334155]">
+                  <svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                  </svg>
+                  Export Roster CSV
+                </button>
+                <button onclick="openRecurringModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0E5B64] hover:bg-[#0B4A52] text-white text-xs font-medium">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                  </svg>
+                  Recurring Schedule
+                </button>
+                <button onclick="toggleArchiveSelected()" id="detailArchiveBtn" class="px-3.5 py-2 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#FDEEEE] hover:text-[#B91C1C] hover:border-[#F5C2C0] text-xs font-medium text-[#475569] transition-colors">
+                  Archive
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="mt-6 pt-1 border-t border-[#F1F5F9] flex items-center gap-6">
+              <button id="tabShiftsBtn" onclick="setDetailTab('shifts')" class="py-2.5 text-xs font-semibold text-[#0E5B64] border-b-2 border-[#0E5B64]">
+                Shifts (<span id="detailShiftCount">4</span>)
+              </button>
+              <button id="tabMembersBtn" onclick="setDetailTab('members')" class="py-2.5 text-xs font-medium text-[#64748B] hover:text-[#111827] border-b-2 border-transparent">
+                Members &amp; Hours (<span id="detailMemberCount">5</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Program Shifts -->
+          <div id="detailShiftsTab" class="bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E6ECEF] flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-semibold text-[#0D1117]">Program Shifts</h2>
+                <p class="text-xs text-[#64748B] mt-0.5">All shifts belonging to this program</p>
+              </div>
+              <button id="addSingleShiftBtn" onclick="showBanner('info', 'Coordinator action: opens Create Single Shift form for this program.')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium">
+                + Add Shift
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-[#E6ECEF] bg-[#FAFCFC] text-xs font-semibold text-[#475569]">
+                    <th class="py-3 px-5">Date &amp; Time</th>
+                    <th class="py-3 px-4">Location</th>
+                    <th class="py-3 px-4">Duration</th>
+                    <th class="py-3 px-4">Fill State</th>
+                    <th class="py-3 px-4 text-right">Headcount</th>
+                    <th class="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="detailShiftsBody" class="divide-y divide-[#F1F5F9] text-xs">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Program Members & Hours (Goal 5 + Goal 7 CSV source) -->
+          <div id="detailMembersTab" class="hidden bg-white rounded-2xl border border-[#E6ECEF] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E6ECEF] flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-semibold text-[#0D1117]">Program Roster</h2>
+                <p class="text-xs text-[#64748B] mt-0.5">Volunteers must belong to this program before signing up for any of its shifts</p>
+              </div>
+              <div id="addMemberControls" class="flex items-center gap-2">
+                <select id="addVolunteerSelect" class="px-3 py-2 rounded-full bg-[#F4F7F8] border border-[#E6ECEF] text-xs text-[#111827]">
+                  <option value="Elena Rostova">Elena Rostova (elena@harbor.org)</option>
+                  <option value="Samir Patel">Samir Patel (samir@harbor.org)</option>
+                </select>
+                <button onclick="addMember()" class="px-3.5 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium">
+                  Add Volunteer
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="border-b border-[#E6ECEF] bg-[#FAFCFC] text-xs font-semibold text-[#475569]">
+                    <th class="py-3 px-5">Volunteer</th>
+                    <th class="py-3 px-4">Email</th>
+                    <th class="py-3 px-4 text-right tabular-nums">Upcoming Active Signups</th>
+                    <th class="py-3 px-4 text-right tabular-nums">Total Hours (Active Signups)</th>
+                    <th class="py-3 px-5 text-right">Membership</th>
+                  </tr>
+                </thead>
+                <tbody id="detailMembersBody" class="divide-y divide-[#F1F5F9] text-xs">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: GENERATE RECURRING SCHEDULE (GOAL 7)
+       ========================================================= -->
+  <div id="recurringModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-[#0D1117]/40 backdrop-blur-[1px]" onclick="closeRecurringModal()"></div>
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl border border-[#E6ECEF] shadow-xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-[#E6ECEF] flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-semibold text-[#0E5B64]">Generate Recurring Schedule</h3>
+          <p class="text-xs text-[#64748B] mt-0.5">Bulk-create weekly shifts with holiday exclusions &amp; duplicate protection</p>
+        </div>
+        <button onclick="closeRecurringModal()" class="w-8 h-8 rounded-full bg-[#F4F7F8] hover:bg-[#EAEFF2] text-[#475569] text-xs font-semibold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-medium text-[#475569] mb-1">Day of week</label>
+            <select id="recDay" class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] font-medium">
+              <option value="Wed">Wednesday</option>
+              <option value="Sat">Saturday</option>
+              <option value="Tue">Tuesday</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-[#475569] mb-1">Start time &amp; duration</label>
+            <div class="flex gap-2">
+              <input type="text" value="08:00 AM" class="flex-1 px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] tabular-nums" />
+              <input type="text" value="180 min" class="w-24 px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] tabular-nums" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-medium text-[#475569] mb-1">Location</label>
+            <input type="text" value="Oak St Warehouse" class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827]" />
+          </div>
+          <div>
+            <label class="block font-medium text-[#475569] mb-1">Required headcount</label>
+            <input type="number" value="4" min="1" class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-medium text-[#475569] mb-1">Date range</label>
+            <input type="text" value="Dec 2, 2026 – Jan 6, 2027 (6 weeks)" readonly class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-medium text-[#475569] mb-1">Holiday exclusions</label>
+            <input type="text" value="2026-12-23, 2026-12-30" class="w-full px-3 py-2 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-[#111827] tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Result Report (Goal 7 Created vs Skipped) -->
+        <div id="recurringResultBox" class="rounded-2xl border border-[#E6ECEF] bg-[#FAFCFC] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#0D1117]">Dry Run Preview Report</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#EDF7F7] text-[#0E6B74] font-medium tabular-nums">3 to create &bull; 3 skipped</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-white rounded-xl border border-[#E6ECEF] p-3">
+              <div class="font-semibold text-[#0E6B74] mb-2">Created (3)</div>
+              <ul class="space-y-1.5 text-[#334155] tabular-nums">
+                <li>&bull; Wed Dec 9, 2026 &bull; 8:00 AM</li>
+                <li>&bull; Wed Dec 16, 2026 &bull; 8:00 AM</li>
+                <li>&bull; Wed Jan 6, 2027 &bull; 8:00 AM</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl border border-[#E6ECEF] p-3">
+              <div class="font-semibold text-[#B91C1C] mb-2">Skipped (3)</div>
+              <ul class="space-y-1.5 text-[#334155] tabular-nums">
+                <li class="flex items-center justify-between"><span>Dec 2, 2026</span><span class="px-2 py-0.5 rounded-full bg-[#FDF6E9] text-[#A16207]">already_exists</span></li>
+                <li class="flex items-center justify-between"><span>Dec 23, 2026</span><span class="px-2 py-0.5 rounded-full bg-[#EFEFFE] text-[#4338CA]">holiday</span></li>
+                <li class="flex items-center justify-between"><span>Dec 30, 2026</span><span class="px-2 py-0.5 rounded-full bg-[#EFEFFE] text-[#4338CA]">holiday</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-[#E6ECEF] bg-[#FAFCFC] flex items-center justify-end gap-2.5">
+        <button onclick="closeRecurringModal()" class="px-4 py-2 rounded-full bg-white border border-[#DCE4E8] text-xs font-medium text-[#475569]">Cancel</button>
+        <button onclick="runRecurringCreate()" class="px-5 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium">Create 3 Shifts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: ROSTER CSV EXPORT PREVIEW (GOAL 7)
+       ========================================================= -->
+  <div id="csvModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-[#0D1117]/40 backdrop-blur-[1px]" onclick="closeCsvModal()"></div>
+    <div class="relative w-full max-w-lg bg-white rounded-2xl border border-[#E6ECEF] shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#E6ECEF] flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-semibold text-[#0E5B64]">Roster CSV Export</h3>
+          <p class="text-xs text-[#64748B] mt-0.5">Includes all program members (even 0.0 hrs) with formula-injection escaping</p>
+        </div>
+        <button onclick="closeCsvModal()" class="w-8 h-8 rounded-full bg-[#F4F7F8] text-[#475569] text-xs font-semibold">✕</button>
+      </div>
+      <div class="p-6">
+        <pre id="csvPreview" class="p-4 rounded-xl bg-[#F4F7F8] border border-[#E6ECEF] text-xs font-mono text-[#111827] overflow-x-auto leading-relaxed"></pre>
+      </div>
+      <div class="px-6 py-3.5 border-t border-[#E6ECEF] bg-[#FAFCFC] flex justify-end gap-2">
+        <button onclick="closeCsvModal()" class="px-4 py-2 rounded-full bg-[#0D1117] text-white text-xs font-medium">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let PROGRAMS = [
+      {
+        id: "pantry",
+        name: "Community Food Pantry",
+        initials: "FP",
+        color: "#0E6B74",
+        bg: "#EDF7F7",
+        desc: "Weekly sorting, dry-goods packing, and neighborhood distribution out of Oak St Warehouse.",
+        archived: false,
+        member: true,
+        shifts: [
+          { date: "Mon Nov 30", time: "8:00 AM – 11:00 AM", loc: "Oak St Warehouse", dur: "180 min", signups: 4, req: 4, closed: true },
+          { date: "Wed Dec 2", time: "8:00 AM – 11:00 AM", loc: "Oak St Warehouse", dur: "180 min", signups: 0, req: 4, closed: false },
+          { date: "Fri Dec 4", time: "1:00 PM – 4:00 PM", loc: "Oak St Warehouse", dur: "180 min", signups: 3, req: 3, closed: false },
+          { date: "Sat Dec 5", time: "9:00 AM – 12:00 PM", loc: "Oak St Warehouse", dur: "180 min", signups: 2, req: 5, closed: false }
+        ],
+        members: [
+          { name: "Jordan Reed", email: "jordan@harbor.org", upcoming: 2, hours: 15.0 },
+          { name: "Priya Nair", email: "priya@harbor.org", upcoming: 1, hours: 12.0 },
+          { name: "Marcus Vance", email: "marcus@harbor.org", upcoming: 1, hours: 9.0 },
+          { name: "Tessa Cho", email: "tessa@harbor.org", upcoming: 0, hours: 6.0 },
+          { name: "Devon Brooks", email: "devon@harbor.org", upcoming: 0, hours: 0.0 }
+        ]
+      },
+      {
+        id: "trail",
+        name: "Weekend Trail Cleanup",
+        initials: "TC",
+        color: "#B45309",
+        bg: "#FDF6E9",
+        desc: "Invasive brush clearing, litter sweep, and creek bank stabilization across Cedar Ridge Park.",
+        archived: false,
+        member: true,
+        shifts: [
+          { date: "Tue Dec 1", time: "9:00 AM – 11:30 AM", loc: "Cedar Ridge Park", dur: "150 min", signups: 2, req: 2, closed: false },
+          { date: "Thu Dec 3", time: "9:00 AM – 1:00 PM", loc: "Cedar Ridge Park", dur: "240 min", signups: 2, req: 5, closed: false },
+          { date: "Sat Dec 5", time: "10:00 AM – 1:00 PM", loc: "Cedar Ridge Park", dur: "180 min", signups: 1, req: 4, closed: false }
+        ],
+        members: [
+          { name: "Jordan Reed", email: "jordan@harbor.org", upcoming: 1, hours: 8.5 },
+          { name: "Liam Grant", email: "liam@harbor.org", upcoming: 1, hours: 11.0 }
+        ]
+      },
+      {
+        id: "tutor",
+        name: "Youth Tutoring Drive",
+        initials: "YT",
+        color: "#4338CA",
+        bg: "#EFEFFE",
+        desc: "After-school math labs and reading buddies for grades 3–8 at Central Library.",
+        archived: false,
+        member: false,
+        shifts: [
+          { date: "Mon Nov 30", time: "3:30 PM – 5:30 PM", loc: "Central Library", dur: "120 min", signups: 3, req: 3, closed: true },
+          { date: "Thu Dec 3", time: "4:00 PM – 6:00 PM", loc: "Central Library", dur: "120 min", signups: 1, req: 3, closed: false }
+        ],
+        members: [
+          { name: "Hannah Kim", email: "hannah@harbor.org", upcoming: 1, hours: 14.0 }
+        ]
+      },
+      {
+        id: "meals",
+        name: "Senior Meal Delivery",
+        initials: "SM",
+        color: "#0F766E",
+        bg: "#ECFDF5",
+        desc: "Hot lunch prep and neighborhood drop-offs for homebound seniors from Northside Hub.",
+        archived: false,
+        member: false,
+        shifts: [
+          { date: "Wed Dec 2", time: "10:00 AM – 1:00 PM", loc: "Northside Hub", dur: "180 min", signups: 2, req: 3, closed: false }
+        ],
+        members: [
+          { name: "Carlos Vega", email: "carlos@harbor.org", upcoming: 1, hours: 10.5 }
+        ]
+      },
+      {
+        id: "summer",
+        name: "Summer Park Festival",
+        initials: "SF",
+        color: "#64748B",
+        bg: "#F1F5F9",
+        desc: "Seasonal booth staffing and stage setup. Archived after August wrap-up; historical shifts & logs preserved.",
+        archived: true,
+        member: false,
+        shifts: [
+          { date: "Sat Aug 15", time: "10:00 AM – 4:00 PM", loc: "Riverside Lawn", dur: "360 min", signups: 8, req: 8, closed: true }
+        ],
+        members: [
+          { name: "Priya Nair", email: "priya@harbor.org", upcoming: 0, hours: 18.0 }
+        ]
+      }
+    ];
+
+    let currentRole = "coordinator";
+    let currentScreen = "list";
+    let showArchived = false;
+    let selectedProgramId = "pantry";
+    let detailTab = "shifts";
+
+    function toggleDrawer() {}
+    function toggleRole() { setRole(currentRole === "coordinator" ? "volunteer" : "coordinator"); }
+
+    function setRole(role) {
+      currentRole = role;
+      const isCoord = role === "coordinator";
+      document.getElementById("btnCoord").className = isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("btnVol").className = !isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm transition-all"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("mobileRoleBtn").textContent = "View: " + (isCoord ? "Coordinator" : "Volunteer");
+
+      document.getElementById("userAvatar").textContent = isCoord ? "ML" : "JR";
+      document.getElementById("userName").textContent = isCoord ? "Maya Lin" : "Jordan Reed";
+      document.getElementById("userRoleLabel").textContent = isCoord ? "Lead Coordinator" : "Volunteer (2 programs)";
+
+      document.getElementById("sidebarQuickAdd").style.display = isCoord ? "flex" : "none";
+      document.getElementById("navVolunteers").style.display = isCoord ? "flex" : "none";
+      document.getElementById("archiveToggleWrap").style.display = isCoord ? "flex" : "none";
+      document.getElementById("newProgBtn").style.display = isCoord ? "inline-flex" : "none";
+      document.getElementById("detailCoordActions").style.display = isCoord ? "flex" : "none";
+      document.getElementById("addSingleShiftBtn").style.display = isCoord ? "inline-flex" : "none";
+      document.getElementById("addMemberControls").style.display = isCoord ? "flex" : "none";
+
+      if (!isCoord) {
+        showArchived = false;
+        const selected = PROGRAMS.find(p => p.id === selectedProgramId);
+        if (!selected || !selected.member || selected.archived) selectedProgramId = "pantry";
+      }
+      hideBanner();
+      render();
+    }
+
+    function setScreen(scr) {
+      currentScreen = scr;
+      document.getElementById("screenListBtn").className = scr === "list"
+        ? "px-3.5 py-1 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all"
+        : "px-3.5 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("screenDetailBtn").className = scr === "detail"
+        ? "px-3.5 py-1 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all"
+        : "px-3.5 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("programsListScreen").classList.toggle("hidden", scr !== "list");
+      document.getElementById("programDetailScreen").classList.toggle("hidden", scr !== "detail");
+      render();
+    }
+
+    function openProgram(id) {
+      selectedProgramId = id;
+      setScreen("detail");
+    }
+
+    function setArchiveFilter(arch) {
+      showArchived = arch;
+      document.getElementById("tabActiveProgs").className = !arch
+        ? "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all"
+        : "px-3.5 py-1.5 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      document.getElementById("tabArchivedProgs").className = arch
+        ? "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0E5B64] text-white transition-all"
+        : "px-3.5 py-1.5 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827] transition-all";
+      render();
+    }
+
+    function toggleArchiveProgram(id, e) {
+      if (e) e.stopPropagation();
+      const p = PROGRAMS.find(x => x.id === id);
+      if (!p) return;
+      p.archived = !p.archived;
+      showBanner("success", p.archived
+        ? `Archived "${p.name}". Hidden from default views & alerts while preserving all ${p.shifts.length} shifts and history.`
+        : `Restored "${p.name}". Shifts and member roster are visible again.`);
+      render();
+    }
+
+    function toggleArchiveSelected() {
+      toggleArchiveProgram(selectedProgramId);
+    }
+
+    function setDetailTab(tab) {
+      detailTab = tab;
+      document.getElementById("tabShiftsBtn").className = tab === "shifts"
+        ? "py-2.5 text-xs font-semibold text-[#0E5B64] border-b-2 border-[#0E5B64]"
+        : "py-2.5 text-xs font-medium text-[#64748B] hover:text-[#111827] border-b-2 border-transparent";
+      document.getElementById("tabMembersBtn").className = tab === "members"
+        ? "py-2.5 text-xs font-semibold text-[#0E5B64] border-b-2 border-[#0E5B64]"
+        : "py-2.5 text-xs font-medium text-[#64748B] hover:text-[#111827] border-b-2 border-transparent";
+      document.getElementById("detailShiftsTab").classList.toggle("hidden", tab !== "shifts");
+      document.getElementById("detailMembersTab").classList.toggle("hidden", tab !== "members");
+    }
+
+    function addMember() {
+      const sel = document.getElementById("addVolunteerSelect");
+      const val = sel.value;
+      const p = PROGRAMS.find(x => x.id === selectedProgramId);
+      if (!p) return;
+      if (p.members.some(m => m.name === val)) {
+        showBanner("info", `${val} is already a member of "${p.name}".`);
+        return;
+      }
+      const email = val.toLowerCase().split(" ")[0] + "@harbor.org";
+      p.members.push({ name: val, email, upcoming: 0, hours: 0.0 });
+      showBanner("success", `Added ${val} to "${p.name}". They can now sign up for shifts in this program.`);
+      render();
+    }
+
+    function removeMember(name) {
+      const p = PROGRAMS.find(x => x.id === selectedProgramId);
+      if (!p) return;
+      const m = p.members.find(x => x.name === name);
+      if (!m) return;
+      if (m.upcoming > 0) {
+        showBanner("error", `Rejected (409): Cannot remove ${m.name} — holds ${m.upcoming} upcoming active signup(s) in "${p.name}". Cancel or reassign them first.`);
+        return;
+      }
+      p.members = p.members.filter(x => x.name !== name);
+      showBanner("success", `Removed ${m.name} from "${p.name}".`);
+      render();
+    }
+
+    function openRecurringModal() { document.getElementById("recurringModal").classList.remove("hidden"); }
+    function closeRecurringModal() { document.getElementById("recurringModal").classList.add("hidden"); }
+    function runRecurringCreate() {
+      closeRecurringModal();
+      showBanner("success", `Recurring schedule complete: 3 shifts created (Dec 9, Dec 16, Jan 6); 3 skipped (Dec 2 already_exists; Dec 23 & Dec 30 holiday).`);
+    }
+
+    function openCsvModal() {
+      const p = PROGRAMS.find(x => x.id === selectedProgramId);
+      const lines = ["volunteer_name,email,total_hours"];
+      p.members.forEach(m => {
+        lines.push(`"${m.name}",${m.email},${m.hours.toFixed(1)}`);
+      });
+      document.getElementById("csvPreview").textContent = lines.join("\n");
+      document.getElementById("csvModal").classList.remove("hidden");
+    }
+    function closeCsvModal() { document.getElementById("csvModal").classList.add("hidden"); }
+
+    function showBanner(type, msg) {
+      const el = document.getElementById("feedbackBanner");
+      const dot = document.getElementById("feedbackDot");
+      const txt = document.getElementById("feedbackText");
+      el.classList.remove("hidden");
+      if (type === "error") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#FDEEEE] border-[#F5C2C0] text-[#991B1B]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#D9534F]";
+      } else if (type === "success") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#EDF7F7] border-[#BBE0E3] text-[#0E5B64]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E6B74]";
+      } else {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-white border-[#DCE4E8] text-[#111827]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E5B64]";
+      }
+      txt.textContent = msg;
+    }
+    function hideBanner() { document.getElementById("feedbackBanner").classList.add("hidden"); }
+
+    function getShiftState(s) {
+      if (s.closed) return { label: "Closed", cls: "bg-[#EFEFFE] text-[#4338CA]" };
+      if (s.signups === 0) return { label: "Open", cls: "bg-[#FDEEEE] text-[#B91C1C]" };
+      if (s.signups < s.req) return { label: "Partially Filled", cls: "bg-[#FDF6E9] text-[#A16207]" };
+      return { label: "Filled", cls: "bg-[#EDF7F7] text-[#0E6B74]" };
+    }
+
+    function render() {
+      const isCoord = currentRole === "coordinator";
+      const activeCount = PROGRAMS.filter(p => !p.archived).length;
+      const archCount = PROGRAMS.filter(p => p.archived).length;
+      document.getElementById("tabActiveProgs").textContent = `Active (${activeCount})`;
+      document.getElementById("tabArchivedProgs").textContent = `Archived (${archCount})`;
+
+      const listProgs = PROGRAMS.filter(p => {
+        if (!isCoord) return !p.archived && p.member;
+        return p.archived === showArchived;
+      });
+
+      document.getElementById("programsGrid").innerHTML = listProgs.map(p => `
+        <div onclick="openProgram('${p.id}')" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 hover:border-[#0E5B64]/40 transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-sm font-semibold shrink-0" style="background:${p.bg}; color:${p.color}">
+                  ${p.initials}
+                </div>
+                <div>
+                  <h2 class="text-sm font-semibold text-[#0D1117]">${p.name}</h2>
+                  <span class="text-xs ${p.archived ? "text-[#64748B]" : "text-[#0E6B74]"} font-medium">${p.archived ? "Archived" : "Active Program"}</span>
+                </div>
+              </div>
+              ${isCoord ? `
+                <button onclick="toggleArchiveProgram('${p.id}', event)" class="px-3 py-1 rounded-full border border-[#DCE4E8] hover:bg-[#F4F7F8] text-xs font-medium text-[#475569]">
+                  ${p.archived ? "Restore" : "Archive"}
+                </button>
+              ` : ""}
+            </div>
+            <p class="text-xs text-[#64748B] mt-3 leading-relaxed">${p.desc}</p>
+          </div>
+
+          <div class="mt-5 pt-3.5 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
+            <div class="flex items-center gap-4 text-[#475569] tabular-nums">
+              <span><strong class="text-[#111827]">${p.shifts.length}</strong> shifts</span>
+              <span><strong class="text-[#111827]">${p.members.length}</strong> members</span>
+            </div>
+            <span class="font-semibold text-[#0E5B64]">Open &rarr;</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Detail screen
+      const p = PROGRAMS.find(x => x.id === selectedProgramId) || PROGRAMS[0];
+      document.getElementById("detailTitle").textContent = p.name;
+      document.getElementById("detailDesc").textContent = p.desc;
+      document.getElementById("detailStatusBadge").textContent = p.archived ? "Archived" : "Active";
+      document.getElementById("detailStatusBadge").className = p.archived
+        ? "px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F1F5F9] text-[#475569]"
+        : "px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E6B74]";
+      document.getElementById("detailArchiveBtn").textContent = p.archived ? "Restore" : "Archive";
+      document.getElementById("detailShiftCount").textContent = p.shifts.length;
+      document.getElementById("detailMemberCount").textContent = p.members.length;
+
+      document.getElementById("detailShiftsBody").innerHTML = p.shifts.map(s => {
+        const st = getShiftState(s);
+        return `
+          <tr class="hover:bg-[#F8FAFB]">
+            <td class="py-3.5 px-5 tabular-nums">
+              <div class="font-semibold text-[#111827]">${s.date}</div>
+              <div class="text-xs text-[#64748B]">${s.time}</div>
+            </td>
+            <td class="py-3.5 px-4 text-[#334155]">${s.loc}</td>
+            <td class="py-3.5 px-4 text-[#64748B] tabular-nums">${s.dur}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium ${st.cls}">${st.label}</span></td>
+            <td class="py-3.5 px-4 text-right font-semibold text-[#111827] tabular-nums">${s.signups} / ${s.req}</td>
+            <td class="py-3.5 px-5 text-right">
+              <a href="page-4-shift-detail.html" class="text-xs font-semibold text-[#0E5B64] hover:underline">${isCoord ? "Edit / Timeline" : "View Shift"}</a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("detailMembersBody").innerHTML = p.members.map(m => `
+        <tr class="hover:bg-[#F8FAFB]">
+          <td class="py-3.5 px-5 font-semibold text-[#111827]">${m.name}</td>
+          <td class="py-3.5 px-4 text-[#64748B]">${m.email}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">
+            <span class="px-2.5 py-0.5 rounded-full ${m.upcoming > 0 ? "bg-[#EDF7F7] text-[#0E6B74]" : "bg-[#F1F5F9] text-[#64748B]"} font-medium">${m.upcoming}</span>
+          </td>
+          <td class="py-3.5 px-4 text-right font-semibold text-[#111827] tabular-nums">${m.hours.toFixed(1)} hrs</td>
+          <td class="py-3.5 px-5 text-right">
+            ${isCoord ? `<button onclick="removeMember('${m.name}')" class="px-3 py-1 rounded-full border border-[#DCE4E8] hover:bg-[#FDEEEE] hover:text-[#B91C1C] hover:border-[#F5C2C0] text-xs font-medium text-[#475569]">Remove</button>` : `<span class="text-[#94A3B8]">Member</span>`}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    setRole("coordinator");
+  </script>
+</body>
+</html>

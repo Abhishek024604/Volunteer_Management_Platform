@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Understaffed Alerts (Page 5)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: #F4F7F8;
+      color: #111827;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(155deg, #16727C 0%, #0D4E56 52%, #082F35 100%);
+    }
+    .nav-active-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #0E5B64;
+    }
+    .tile-open { background-color: #FDEEEE; border-left: 3px solid #D9534F; }
+    .tile-partial { background-color: #FDF6E9; border-left: 3px solid #D99B26; }
+    .tile-filled { background-color: #EDF7F7; border-left: 3px solid #0E6B74; }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#F4F7F8] text-[#111827] antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E6ECEF]">
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-semibold text-sm shadow-sm">H</a>
+        <span class="font-semibold text-[16px] tracking-tight text-[#0D1117]">Harbor</span>
+      </div>
+      <button id="mobileRoleBtn" onclick="toggleRole()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#EDF7F7] text-[#0E5B64] border border-[#CFE6E8]">
+        View: Coordinator
+      </button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex lg:w-[244px] lg:shrink-0 bg-white border-r border-[#E6ECEF] flex-col justify-between py-6 select-none">
+      <div>
+        <a href="index.html" class="px-6 mb-7 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18V8a7 7 0 0 1 14 0v10" />
+              <path d="M9 18v-5a3 3 0 0 1 6 0v5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-[17px] leading-tight tracking-tight text-[#0D1117]">Harbor</div>
+            <div class="text-xs text-[#64748B]">Metro Mutual Aid</div>
+          </div>
+        </a>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">Menu</div>
+        <nav class="space-y-1 mb-7">
+          <a href="page-1-dashboard.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB]">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            Dashboard
+          </a>
+          <a href="page-2-schedule.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB]">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            Schedule
+          </a>
+          <a href="page-3-programs.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB]">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+            </svg>
+            Programs
+          </a>
+          <a href="page-5-alerts.html" class="relative nav-active-rail flex items-center justify-between px-6 py-2.5 text-sm font-semibold text-[#0E5B64] bg-[#F4FAFA]">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              Alerts
+            </span>
+            <span id="navAlertBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <div class="px-6 mb-2 text-xs font-medium tracking-wider uppercase text-[#94A3B8]">General</div>
+        <nav class="space-y-1">
+          <a id="navVolunteers" href="page-6-volunteers.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0E5B64] hover:bg-[#F8FAFB] transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Volunteers
+          </a>
+          <a href="page-7-login.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium text-[#D9534F] hover:bg-[#FDEEEE]/60 transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-5 mt-8">
+        <div class="brand-gradient rounded-2xl p-4 text-white shadow-sm">
+          <div id="focusCardTitle" class="text-sm font-semibold leading-snug">3 Shifts Understaffed</div>
+          <p id="focusCardSub" class="text-xs text-white/80 mt-1 leading-relaxed">Window: next 72 hours (Open or Partially Filled).</p>
+          <a href="page-2-schedule.html" class="mt-3.5 block w-full text-center py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors">
+            Open Schedule
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="hidden lg:flex items-center justify-between px-8 h-[72px] bg-white border-b border-[#E6ECEF]">
+        <div class="relative w-[360px] max-w-full">
+          <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" placeholder="Search understaffed shifts..." class="w-full pl-10 pr-14 py-2 rounded-full bg-[#F4F7F8] border border-transparent focus:border-[#0E5B64]/30 focus:bg-white focus:outline-none text-xs text-[#111827] placeholder-[#94A3B8]" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#64748B]">⌘F</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center bg-[#F4F7F8] p-1 rounded-full border border-[#E6ECEF]">
+            <button id="btnCoord" onclick="setRole('coordinator')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm">Coordinator</button>
+            <button id="btnVol" onclick="setRole('volunteer')" class="px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827]">Volunteer</button>
+          </div>
+          <div class="flex items-center gap-2.5 pl-3 border-l border-[#E6ECEF]">
+            <div id="userAvatar" class="w-9 h-9 rounded-full bg-[#0E5B64] text-white flex items-center justify-center text-xs font-semibold">ML</div>
+            <div class="leading-tight">
+              <div id="userName" class="text-xs font-semibold text-[#111827]">Maya Lin</div>
+              <div id="userRoleLabel" class="text-xs text-[#64748B]">Lead Coordinator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1400px] w-full mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#0E5B64]">Understaffed Alerts</h1>
+            <p class="text-xs text-[#64748B] mt-1">Shifts starting within the next 3 days that are still Open or Partially Filled</p>
+          </div>
+
+          <!-- Goal 10 Reappearance Simulator -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="simulateFilledDrop()" class="px-4 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium shadow-sm">
+              Simulate: Filled &rarr; Partial Cancellation
+            </button>
+            <button onclick="resetAlerts()" class="px-3.5 py-2 rounded-full bg-white border border-[#DCE4E8] hover:bg-[#F8FAFB] text-xs font-medium text-[#475569]">
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedbackBanner" class="hidden rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border">
+          <div class="flex items-center gap-2.5">
+            <span id="feedbackDot" class="w-2 h-2 rounded-full shrink-0"></span>
+            <span id="feedbackText" class="font-medium"></span>
+          </div>
+          <button onclick="hideBanner()" class="text-xs font-semibold underline shrink-0">Dismiss</button>
+        </div>
+
+        <!-- Active Alerts List -->
+        <section class="bg-white rounded-2xl border border-[#E6ECEF] p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F1F5F9]">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold text-[#0D1117]">Active Alerts</h2>
+              <span id="activeCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDEEEE] text-[#B91C1C] tabular-nums">3</span>
+            </div>
+            <span class="text-xs text-[#64748B]">Sorted soonest-first &bull; Excludes archived &amp; deleted shifts</span>
+          </div>
+
+          <div id="activeAlertsGrid" class="space-y-3"></div>
+        </section>
+
+        <!-- Dismissed Alerts Audit Section (Coordinator transparency) -->
+        <section id="dismissedSection" class="bg-white rounded-2xl border border-[#E6ECEF] p-5 space-y-3">
+          <div class="flex items-center justify-between pb-3 border-b border-[#F1F5F9]">
+            <div>
+              <h2 class="text-sm font-semibold text-[#0D1117]">Dismissed Alerts</h2>
+              <p class="text-xs text-[#64748B] mt-0.5">Hidden from the nav badge unless a <code class="px-1 py-0.5 rounded bg-[#F4F7F8]">state_changed</code> event from Filled &rarr; lower state occurs after <code class="px-1 py-0.5 rounded bg-[#F4F7F8]">dismissed_at</code></p>
+            </div>
+            <span id="dismissedCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F1F5F9] text-[#475569] tabular-nums">1</span>
+          </div>
+
+          <div id="dismissedAlertsGrid" class="space-y-2.5"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_ALERTS = [
+      { id: 1, title: "Morning Pantry Packing", program: "Community Food Pantry", loc: "Oak St Warehouse", starts: "Tomorrow, 8:00 AM – 11:00 AM", countdown: "14h left", signups: 0, req: 4, member: true, dismissedAt: null, resurrected: false },
+      { id: 2, title: "South Trail Clearing", program: "Weekend Trail Cleanup", loc: "Cedar Ridge Park", starts: "Thu Dec 3, 9:00 AM – 1:00 PM", countdown: "39h left", signups: 2, req: 5, member: true, dismissedAt: null, resurrected: false },
+      { id: 3, title: "Reading Buddies Session", program: "Youth Tutoring Drive", loc: "Central Library", starts: "Thu Dec 3, 4:00 PM – 6:00 PM", countdown: "46h left", signups: 1, req: 3, member: false, dismissedAt: null, resurrected: false },
+      { id: 4, title: "Afternoon Distribution", program: "Community Food Pantry", loc: "Oak St Warehouse", starts: "Fri Dec 4, 1:00 PM – 4:00 PM", countdown: "67h left", signups: 3, req: 3, member: true, dismissedAt: "Dec 1, 9:00 AM", resurrected: false, wasFilledAndDismissed: true }
+    ];
+
+    let alerts = JSON.parse(JSON.stringify(INITIAL_ALERTS));
+    let currentRole = "coordinator";
+
+    function toggleRole() { setRole(currentRole === "coordinator" ? "volunteer" : "coordinator"); }
+    function setRole(role) {
+      currentRole = role;
+      const isCoord = role === "coordinator";
+      document.getElementById("btnCoord").className = isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827]";
+      document.getElementById("btnVol").className = !isCoord
+        ? "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#0E5B64] shadow-sm"
+        : "px-3 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#111827]";
+      document.getElementById("mobileRoleBtn").textContent = "View: " + (isCoord ? "Coordinator" : "Volunteer");
+      document.getElementById("userAvatar").textContent = isCoord ? "ML" : "JR";
+      document.getElementById("userName").textContent = isCoord ? "Maya Lin" : "Jordan Reed";
+      document.getElementById("userRoleLabel").textContent = isCoord ? "Lead Coordinator" : "Volunteer (2 programs)";
+      document.getElementById("navVolunteers").style.display = isCoord ? "flex" : "none";
+      document.getElementById("dismissedSection").style.display = isCoord ? "block" : "none";
+      render();
+    }
+
+    function showBanner(type, msg) {
+      const el = document.getElementById("feedbackBanner");
+      const dot = document.getElementById("feedbackDot");
+      const txt = document.getElementById("feedbackText");
+      el.classList.remove("hidden");
+      if (type === "warning") {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#FDF6E9] border-[#F3DCAB] text-[#92400E]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#D99B26]";
+      } else {
+        el.className = "rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 border bg-[#EDF7F7] border-[#BBE0E3] text-[#0E5B64]";
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-[#0E6B74]";
+      }
+      txt.textContent = msg;
+    }
+    function hideBanner() { document.getElementById("feedbackBanner").classList.add("hidden"); }
+
+    function dismissAlert(id) {
+      const a = alerts.find(x => x.id === id);
+      if (!a) return;
+      a.dismissedAt = "Just now";
+      a.resurrected = false;
+      showBanner("success", `Upserted alert_dismissals for "${a.title}". Badge count updated.`);
+      render();
+    }
+
+    function simulateFilledDrop() {
+      const a = alerts.find(x => x.id === 4);
+      if (!a) return;
+      a.signups = 2;
+      a.dismissedAt = null;
+      a.resurrected = true;
+      showBanner("warning", `Cancellation logged on "${a.title}" (Filled → Partially Filled within 3 days). Alert automatically reappeared!`);
+      render();
+    }
+
+    function resetAlerts() {
+      alerts = JSON.parse(JSON.stringify(INITIAL_ALERTS));
+      hideBanner();
+      render();
+    }
+
+    function render() {
+      const isCoord = currentRole === "coordinator";
+      const visible = alerts.filter(a => isCoord || a.member);
+      const active = visible.filter(a => a.signups < a.req && !a.dismissedAt);
+      const dismissed = visible.filter(a => a.dismissedAt !== null);
+
+      document.getElementById("navAlertBadge").textContent = active.length;
+      document.getElementById("activeCountPill").textContent = active.length;
+      document.getElementById("focusCardTitle").textContent = `${active.length} Shift${active.length === 1 ? "" : "s"} Understaffed`;
+      document.getElementById("dismissedCountPill").textContent = dismissed.length;
+
+      const activeGrid = document.getElementById("activeAlertsGrid");
+      if (active.length === 0) {
+        activeGrid.innerHTML = `<div class="py-8 text-center text-xs text-[#64748B]">All upcoming shifts within 3 days are staffed or dismissed.</div>`;
+      } else {
+        activeGrid.innerHTML = active.map(a => {
+          const isOpen = a.signups === 0;
+          const tileCls = isOpen ? "tile-open" : "tile-partial";
+          const labelCls = isOpen ? "text-[#B91C1C]" : "text-[#A16207]";
+          const spotsNeeded = a.req - a.signups;
+          return `
+            <div class="${tileCls} rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="page-4-shift-detail.html" class="text-sm font-semibold text-[#111827] hover:text-[#0E5B64] hover:underline">${a.title}</a>
+                  <span class="px-2 py-0.5 rounded-full bg-white/80 text-xs font-semibold ${labelCls} tabular-nums">Needs ${spotsNeeded} more</span>
+                  ${a.resurrected ? `<span class="px-2 py-0.5 rounded-full bg-[#0D1117] text-white text-xs font-medium">Returned after Filled &rarr; Partial drop</span>` : ""}
+                </div>
+                <div class="text-xs text-[#475569]">${a.program} &bull; ${a.loc} &bull; <span class="tabular-nums font-medium">${a.starts}</span></div>
+                <div class="text-xs text-[#64748B] tabular-nums">${a.signups} / ${a.req} volunteers filled &bull; Starts in ${a.countdown}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="page-4-shift-detail.html" class="px-3.5 py-2 rounded-full bg-white border border-black/10 hover:bg-[#F8FAFB] text-xs font-medium text-[#111827]">
+                  ${isCoord ? "View Shift" : "Sign Up"}
+                </a>
+                ${isCoord ? `<button onclick="dismissAlert(${a.id})" class="px-3.5 py-2 rounded-full bg-[#0D1117] hover:bg-[#1E293B] text-white text-xs font-medium">Dismiss</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("dismissedAlertsGrid").innerHTML = dismissed.length === 0
+        ? `<div class="py-4 text-center text-xs text-[#94A3B8]">No dismissed alerts right now.</div>`
+        : dismissed.map(a => `
+          <div class="rounded-xl border border-[#E6ECEF] bg-[#FAFCFC] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <div class="font-semibold text-[#334155]">${a.title} <span class="font-normal text-[#64748B]">(${a.program})</span></div>
+              <div class="text-[#64748B] mt-0.5 tabular-nums">${a.starts} &bull; Dismissed ${a.dismissedAt} &bull; Currently ${a.signups}/${a.req} filled</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-[#E6ECEF] text-[#64748B]">Dismissed</span>
+          </div>
+        `).join("");
+    }
+
+    setRole("coordinator");
+  </script>
+</body>
+</html>
