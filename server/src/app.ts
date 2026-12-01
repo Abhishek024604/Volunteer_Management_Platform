@@ -19,6 +19,7 @@ export interface AppOptions {
 
 export function createApp({ pool, orgTimezone = env.ORG_TIMEZONE, clock = systemClock }: AppOptions) {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     cors({
