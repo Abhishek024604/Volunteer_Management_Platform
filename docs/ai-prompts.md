@@ -31,3 +31,13 @@ Full monorepo (`server/` + `client/`) with `001_init.sql`, transactional service
 
 ### What you corrected
 **Wrong output:** Initial TypeScript build failed on Express 5 `@types/express` parameter typing (`string | string[]`) and optional route syntax (`/:volunteerId?`), and `@types/react-dom@^18.3.15` failed `npm install` (`ETARGET`). Fixed the Express route param handling (`String(req.params.*)` and explicit `/signups` + `/signups/:volunteerId` routes) and pinned `@types/react-dom@^18.3.5`.
+
+## 4. Onboarding, role governance & cloud deployment (Vercel + Render + Neon)
+### Prompt
+Add a full-screen Harbor splash loader, `/signup` self-registration, an in-app `/guide` page, coordinator promotion/demotion (`PATCH /api/volunteers/:id/role`) and direct coordinator creation (`POST /api/volunteers/coordinators`), and deploy to Vercel, Render, and Neon.
+
+### What you got
+Added `SplashScreen`, `/signup`, `/guide`, role management APIs with self-demotion protection, live `GET /api/auth/me` role synchronization, and same-origin Vercel-to-Render `/api/*` proxy routing.
+
+### What you corrected
+**Wrong build assumption:** Render runs `npm install` with `NODE_ENV=production`, omitting `devDependencies` (`typescript`, `@types/*`, `vite`, Tailwind plugins) during `npm run build`. Moved required build-time TypeScript/Vite toolchains into `dependencies` in `server/package.json` and `client/package.json`, re-verified local builds and tests, and verified end-to-end auth and data loading on Vercel + Render + Neon.

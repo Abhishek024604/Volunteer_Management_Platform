@@ -7,10 +7,10 @@
 
 ## Where each piece runs
 - **Development**: Vite dev server on `http://localhost:5173` proxies `/api/*` to Express on `http://localhost:3001`, connected to PostgreSQL via `DATABASE_URL`.
-- **Production (Target Free-Tier Topology)**:
-  - SPA deployed as static assets on **Vercel** with a `/api/*` rewrite to **Render** so the `httpOnly` auth cookie remains same-origin.
-  - Express API deployed as a Web Service on **Render**.
-  - PostgreSQL hosted on **Neon** (`DATABASE_URL` pooled for API requests, `DIRECT_URL` for migrations).
+- **Production (Live Free-Tier Topology)**:
+  - SPA deployed as static assets on **Vercel** (`https://volunteer-management-platform-six.vercel.app/`) with `client/vercel.json` rewriting `/api/*` to **Render** so the `httpOnly` auth cookie remains same-origin.
+  - Express API deployed as a Web Service on **Render** (`https://volunteer-management-platform.onrender.com/`) with build dependencies (`typescript`, `@types/*`, `vite`) included in `dependencies` for `NODE_ENV=production` builds.
+  - PostgreSQL hosted on **Neon** (`DATABASE_URL` pooled for API requests, `DIRECT_URL` for migrations), configured with `ORG_TIMEZONE=Asia/Kolkata`.
 
 ## Representative request path end to end: `POST /api/shifts/:id/signups`
 1. The user clicks **Sign Up** on `SchedulePage` or `ShiftDetailPage`, triggering `api.signupShift(shiftId)` with the `harbor_token` `httpOnly` cookie.

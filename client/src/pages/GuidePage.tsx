@@ -209,7 +209,7 @@ export function GuidePage() {
             </div>
             <div className="rounded-xl bg-[#F4F7F8] p-4 space-y-1.5 leading-relaxed">
               <div className="font-semibold text-[#0D1117]">Append-Only Audit Timeline</div>
-              <p>&bull; Every shift records creation, state transitions, signups, cancellations, edits, and coordinator notes.</p>
+              <p>&bull; Every shift records creation, state transitions, signups (showing whether a volunteer signed up directly or was added by a coordinator), cancellations, edits, and coordinator notes.</p>
               <p>&bull; Protected by a database trigger blocking any <code className="px-1 bg-white rounded">UPDATE</code> or <code className="px-1 bg-white rounded">DELETE</code> — history cannot be rewritten.</p>
             </div>
           </div>
@@ -273,10 +273,12 @@ export function GuidePage() {
           )}
         </div>
         <p className="text-xs text-[#334155] leading-relaxed">
-          New users can self-register at <code className="px-1.5 py-0.5 rounded bg-[#F4F7F8]">/signup</code> as Volunteers.
-          Once registered, they appear immediately in the Coordinator&apos;s <strong>Volunteers &amp; Coordinators</strong> directory alongside their
-          program memberships, upcoming active shift count, and cumulative active hours. Existing coordinators can
-          promote any volunteer to Coordinator with one click or create new coordinator accounts directly.
+          New users can self-register at <code className="px-1.5 py-0.5 rounded bg-[#F4F7F8]">/signup</code> as Volunteers, or
+          explore immediately using the one-click demo account buttons on <code className="px-1.5 py-0.5 rounded bg-[#F4F7F8]">/login</code>.
+          Once registered, accounts appear immediately in the Coordinator&apos;s <strong>Volunteers &amp; Coordinators</strong> directory
+          alongside their program memberships, upcoming active shift count, and cumulative active hours. Existing coordinators can
+          promote any volunteer (<strong>Promote to Coordinator</strong>), demote another coordinator (<strong>Set as Volunteer</strong>;
+          self-demotion is blocked), or create a coordinator account directly via <strong>+ Add Coordinator</strong>.
         </p>
       </section>
     </div>
