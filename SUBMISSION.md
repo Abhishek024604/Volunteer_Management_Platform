@@ -3,7 +3,7 @@
 ## Links
 
 - **GitHub repository:** https://github.com/Abhishek024604/Volunteer_Management_Platform
-- **Live application:** <deploy client to Vercel, server to Render, DB to Neon and paste URL here>
+- **Live application:** https://volunteer-management-platform-six.vercel.app/
 
 ## Notes for the reviewer
 
