@@ -30,3 +30,8 @@
 - **Chose:** Return `404 Not Found` when a volunteer requests a specific program or shift outside their `program_members` memberships.
 - **Rejected:** Returning `403 Forbidden` for valid non-member UUIDs.
 - **Why:** Aligns with Goal 1 (*"only see programs they belong to"*) and avoids leaking whether a hidden or archived program ID exists.
+
+## Decision 7 — Direct parameterized SQL (`pg`) vs. an ORM
+- **Chose:** Use `pg` directly with typed `client.query<T>(...)` calls, explicit `withTransaction` helpers, and Zod validation at route boundaries.
+- **Rejected:** Prisma, Drizzle, or TypeORM.
+- **Why:** Core invariants rely on PostgreSQL-specific constructs (`btree_gist`, `TSTZRANGE` exclusion constraints, partial unique indexes, `BEFORE UPDATE OR DELETE` PL/pgSQL triggers, `SELECT ... FOR UPDATE OF s`, SQL-derived `fillStateSql()`, and `ON CONFLICT DO NOTHING`) that ORMs either cannot model natively or still push into raw SQL. Across only 7 tables, direct SQL avoids ORM schema-drift/codegen overhead and keeps query plans and transaction boundaries explicit.

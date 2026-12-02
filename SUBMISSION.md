@@ -10,6 +10,7 @@
 - If hosted on free tiers (Render + Neon), the API and database sleep when idle; the first request after inactivity can take up to a minute to wake.
 - All business rules (role enforcement, capacity locking, overlap exclusion, derived fill states, append-only shift history, and alert resurrection) are enforced server-side and in PostgreSQL, verified by `npm test`.
 - `design-ideas/` contains the Harbor UI design system and linked HTML prototypes built from the Dribbble schedule reference before implementing the React application.
+- Includes a startup `SplashScreen`, `/signup` volunteer self-registration, one-click demo credential login on `/login`, coordinator role management (`Promote to Coordinator` / `Set as Volunteer` / `+ Add Coordinator`), and an interactive in-app `/guide` walkthrough.
 
 ## Demo credentials
 
@@ -36,7 +37,7 @@
 
 | # | Goal | Status | Notes |
 |---|------|--------|-------|
-| 1 | Accounts and roles | Done | Email/password login, `httpOnly` JWT cookie, server-enforced coordinator/volunteer roles, 404 on non-member resources |
+| 1 | Accounts and roles | Done | Email/password login + `/signup`, `httpOnly` JWT cookie, server-enforced roles, live `/api/auth/me` role sync, coordinator promote/demote/create, 404 on non-member resources |
 | 2 | Programs | Done | Create, edit, archive, and restore programs; archived programs hidden from default views while preserving shifts/history |
 | 3 | Shifts inside programs | Done | Date, start time, duration, location, required headcount (`CHECK > 0`), coordinator edit & soft-delete |
 | 4 | Shift lifecycle with rules | Done | Derived fill states (`Open -> Partially Filled -> Filled -> Closed`), `FOR UPDATE` capacity lock, `btree_gist` overlap exclusion, close-after-`ends_at` lock |
